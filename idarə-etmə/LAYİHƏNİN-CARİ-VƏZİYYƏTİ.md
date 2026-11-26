@@ -1,6 +1,6 @@
 # LAYİHƏNİN CARİ VƏZİYYƏTİ — SI-HOME
 
-**Son yenilənmə tarixi:** 2026-11-26 18:45  
+**Son yenilənmə tarixi:** 2026-11-26 20:16  
 **Sessiya ID:** SESS-2026-11-26-01  
 **Məsul:** Mərkəzi Koordinasiya Agenti  
 **Layihə sahibi:** Məhəmməd Zeynalov  
@@ -42,11 +42,13 @@
 8. **CTO-ya 4 Əsas Sənədin Ötürülməsi və Rəsmi Texniki Hesabat (`TSK-005`, 26 noyabr):** `Layihənin Təsis və Konsept Sənədi.md`, `TƏŞKİLATİ STRUKTUR.md`, `İDARƏETMƏ QAYDALARI.md` və `AGENT.md` sənədləri CTO Əlyağaya (`BRD-002`) ötürüldü. CTO tam **Texniki Vəziyyət Hesabatını** (Bənd 9.1), 5 ADR istiqamətini (`ADR-001..005`), 6 interfeys müqaviləsini, sənəd uyğunsuzluqlarını (`S1–S3`) və `D1–D6` qərar sorğularını təqdim etdi.
 9. **Bugünkü İşçi Tələbləri Paketi (`TSK-006`) və `Q-007` Bildirişi (26 noyabr):** Səadət xanım (`BRD-001`) bu gün işə salınacaq 5 rol (`BRD-004` Təhlükəsizlik Rəhbəri, `TM-DOC-001`, `TM-AI-001`, `TM-HWNET-001`, `TMP-MKT-001` Bazar Araşdırması) üzrə tələbləri və platforma yük bölgüsünü hazırladı. CTO Əlyağa `Q-007`-ni qəbul etdi və Dalğa 1 komandaları üçün 3 texniki brifinq qeydini təqdim etdi.
 10. **Qovluq Strukturunun Yenidən Təşkili (26 noyabr):** Bütün iştirakçı cavabları ümumi fayldan çıxarılaraq hər bir rolun öz qovluğundakı `cavablar/` alt-qovluğuna yerləşdirildi.
+11. **`PM/şəxsiyət.md` Tamamlanması, `D1–D6` Ötürülməsi və `TSK-007` (26 noyabr):** `PM/şəxsiyət.md` (`Faiq — BRD-003`, Anthropic Claude Sonnet 5, Medium, Bənd 1–11) tamamlandı. Layihə sahibinin `layihe sahibi/CTO Əlyağaya.md` faylındakı `D1–D6` qərarları olduğu kimi CTO Əlyağaya ötürüldü; CTO `ADR-000` şablonunu, `ADR-001..005` ilkin versiyalarını, interfeys müqaviləsi şablonunu, fail-safe yoxlama siyahısını və `Q-T1..Q-T6` suallarını təqdim etdi. Səadət xanım (`TSK-007`) `TSK-006`-dakı 5 vəzifənin limitləri, kommunikasiya xətləri və müdaxilə sərhədlərini təqdim etdi.
 
 *Nəticələrin rəsmi saxlanma yeri:*
-- `idarə-etmə/idarə heyəti/Resursların İdarəsi Rəhbəri/` (`şəxsiyət.md`, `cavablar/TSK-003..006`)
-- `idarə-etmə/idarə heyəti/CTO/` (`şəxsiyət.md`, `cavablar/TSK-005`, `cavablar/Q-007-dalga-qeydleri.md`)
-- `idarə-etmə/idarə heyəti/PM/` (`şəxsiyət.md` — tamamlanma gözləyir, `cavablar/`)
+- `idarə-etmə/idarə heyəti/Resursların İdarəsi Rəhbəri/` (`şəxsiyət.md`, `cavablar/TSK-003..007`)
+- `idarə-etmə/idarə heyəti/CTO/` (`şəxsiyət.md`, `cavablar/TSK-005`, `cavablar/Q-007-dalga-qeydleri.md`, `cavablar/D1-D6-adr-ve-texniki-plan.md`)
+- `idarə-etmə/idarə heyəti/PM/` (`şəxsiyət.md` — tam 1–11, aktivləşdirmə gözləyir; `cavablar/`)
+- `idarə-etmə/idarə heyəti/layihe sahibi/CTO Əlyağaya.md`
 - `idarə-etmə/idarə heyəti/Təhlükəsizlik Rəhbəri/cavablar/`
 - `idarə-etmə/İŞTİRAKÇI-REYESTRİ.md` (`Q-005` ilə təsdiqlənib)
 - `idarə-etmə/KOMMUNİKASİYA-VƏ-TAPŞIRIQ-QEYDLƏRİ.md` (yalnız indeks)
@@ -56,34 +58,29 @@
 
 ## 4. Açıq Məsələlər və Risklər
 
-* **Zaman Məhdudiyyəti və Təhvil Artefaktı (Kritik — D1, D6):** 30 noyabr 2026-ya cəmi 4 gün qalır və kod bazası sıfırdır. CTO Əlyağa təsis sənədinə əsasən 30 noyabr təhvilinin "işlək sistem" deyil, **"tam icra planı + müştəri təqdimatına hazırlıq"** olduğunu vurğulayır; lakin bu planın dəqiq formatı və müştəriyə veriləcək vədlərin sərhədləri (`D1`, `D6`) təsdiqlənməyib (`Documentation` yalnız skeletlə başlaya bilər).
-* **PM `şəxsiyət.md` Natamamlığı (`D4`):** `idarə-etmə/idarə heyəti/PM/şəxsiyət.md` faylı 66 sətirdir və Bənd 7-dən (cümlə ortasından) başlayır; Bənd 1–6 (Kimlik, Model/Platforma, Missiya, Səlahiyyətlər, Qadağalar, CTO koordinasiyası) faylda yoxdur. Bu səbəbdən PM hələ aktivləşdirilə bilmir.
-* **Sənəd və Səlahiyyət Aydınlaşdırmaları (CTO `S1`, `S2` -> `D2`, `D3`):**
-  - `S1`: Təsis sənədinin "Səlahiyyət bölgüsü" bölməsində CTO və PM rolları yoxdur (`TƏŞKİLATİ STRUKTUR.md` əlavə edir) — genişlənmənin ayrıca qərarla təsdiqi (`D2`).
-  - `S2`: `Q-006` ilə Təhlükəsizlik rəhbərinə verilən **"veto"** səlahiyyətinin dəqiq əhatəsi (`İDARƏETMƏ QAYDALARI.md` b. 5.1-dəki "işi dayandırma" ilə əlaqəsi) müəyyən edilməlidir (`D3`).
-* **Bazar Araşdırması Hesabat Xətti Qeydi:** `TƏŞKİLATİ STRUKTUR.md` Bənd 8-də `Müvəqqəti kommersiya hazırlığı funksiyası` PM-ə hesabat verir; Səadət xanım `TSK-006`-da birbaşa `USR-001`-ə hesabat təklif edib (PM aktivləşənə qədər keçid kimi izah edilə bilər, amma təsdiq tələb edir).
-* **Texniki Risklər (CTO `R1–R5`):** Təhvil artefaktının qeyri-müəyyənliyi (`R1`), avtonom icra texniki siyasətinin olmaması (`R2`), istifadəçi datası izolyasiyası (`R3`), cihaz abstraksiyası (`R4`), Security veto sərhədi (`R5`).
-* **Digər Sənəd Qeydləri:** Kök qovluqda əlaqəsiz `text.txt` (`example`) mövcuddur; `TƏŞKİLATİ-STRUKTUR.md` (defis) vs `TƏŞKİLATİ STRUKTUR.md` (boşluq); `Layihə idarəetməsi planı.txt` və `Təşkilati struktur yazılması.txt` qovluqda yoxdur.
+* **Zaman Məhdudiyyəti (Kritik):** 30 noyabr 2026-ya cəmi 4 gün qalır və kod bazası sıfırdır; `D1` və `D6` təsdiqləndi, lakin CTO texniki dərinlik üzrə **`Q-T1`** sualının bu gün cavablandırılmasını gözləyir.
+* **PM Aktivləşdirilməsi (`BRD-003` Faiq):** `PM/şəxsiyət.md` artıq tamdır (207 sətir, Bənd 1–11), lakin brauzerdə Claude tabında hələ aktivləşdirilməyib (`Status: Təyinat müəyyən edilib; yekun təsdiq və aktivləşdirmə gözləyir`).
+* **CTO-nun Açıq Texniki Sualları (`Q-T1..Q-T6`):**
+  - `Q-T1` (Kritik — bugün): `D1` texniki arxitektura bölməsinin dərinlik səviyyəsi (5 səhifəlik icmal vs 20 səhifəlik detallı sənəd).
+  - `Q-T2`: `D3` vetoda "təsirlənən iş"in sərhədi və yenidən başlama təsdiqi (`Security` rəhbəri tək vs CTO ilə birgə).
+  - `Q-T3`: `D5` "Təhlükəsizlik rəhbəri ilk dalğadan" = rəhbər nəzarəti, Security komandası Dalğa 3-də.
+  - `Q-T4`: Marşrutlaşdırma qeydi ilə `D4` arasındakı zaman fərqi (`PM/şəxsiyət.md` artıq Bənd 1–11 tamdır — aydınlaşdırıldı).
+  - `Q-T5`: Dəstəklənən cihaz protokolları (Matter, Zigbee, WiFi, Z-Wave) — `ADR-005` üçün.
+  - `Q-T6`: `Testing` Dalğa 3-də olduğu üçün test strategiyasının CTO tərəfindən yazılıb QA tərəfindən sonradan rəylənməsi.
+* **Digər Sənəd Qeydləri:** Kök qovluqda `text.txt` (test mərhələsi üçün saxlanılır); `TƏŞKİLATİ-STRUKTUR.md` (defis) vs `TƏŞKİLATİ STRUKTUR.md` (boşluq); `Layihə idarəetməsi planı.txt` və `Təşkilati struktur yazılması.txt` qovluqda yoxdur.
 
 ---
 
 ## 5. Gözləyən İnsan Təsdiqləri
 
-1. **PM `şəxsiyət.md` Tamamlanması və Model Seçimi (`D4`):** `PM/şəxsiyət.md` faylına çatışmayan Bənd 1–6 və AI model/platforma məlumatının əlavə edilməsi.
-2. **Bugünkü 5 Rolun Təsdiqi (`TSK-006`):**
-   - Təhlükəsizlik Rəhbəri (`BRD-004` — ChatGPT/Claude)
-   - `TM-DOC-001` Documentation Rəhbəri (Gemini Pro)
-   - `TM-AI-001` AI Research Rəhbəri (DeepSeek/Claude)
-   - `TM-HWNET-001` Birləşdirilmiş Hardware & Networking Rəhbəri (DeepSeek/ChatGPT)
-   - `TMP-MKT-001` Bazar Araşdırması / Kommersiya Hazırlığı Rəhbəri (Gemini Search / ChatGPT Web Search)
-3. **Təhvil Artefaktı və Müştəri Vədləri (`D1`, `D6`):** 30 noyabr üçün "tam icra planı"nın dəqiq məzmun/formatı və müştəriyə veriləcək vədlərin sərhədləri.
-4. **S1 və S2 Qərarları (`D2`, `D3`):** Təsis sənədində olmayan CTO/PM rollarının struktur genişlənməsi kimi təsdiqi (`D2`) və `Q-006` "veto" səlahiyyətinin əhatəsi (`D3`).
-5. **Uzaq Git Repozitoriyası (Remote URL):** Lokal Git commit-dən sonra uzaq repozitoriyaya (GitHub və s.) push etmək üçün repo ünvanının bildirilməsi.
+1. **PM Faiqin (`BRD-003`) Brauzerdə Aktivləşdirilməsi:** Claude (`Sonnet 5.5` / `Medium`) söhbətində aktivləşdirmə təsdiqi.
+2. **CTO Sualları (`Q-T1`, `Q-T2`, `Q-T3`, `Q-T5`, `Q-T6`):** Xüsusilə **`Q-T1`** (bu gün) və **`Q-T5`** (protokol siyahısı).
+3. **`TSK-006` + `TSK-007` Üzrə 5 Rolun Təsdiqi və `ŞƏXSİYYƏT.md` Hazırlığı:** `BRD-004` (Təhlükəsizlik Rəhbəri), `TM-DOC-001`, `TM-AI-001`, `TM-HWNET-001`, `TMP-MKT-001` (Bazar Araşdırması) üçün Səadət xanımın limit/sərhədlər matrisinin təsdiqi və `ŞƏXSİYYƏT.md` hazırlığına icazə.
+4. **Git Push:** `origin` (`https://github.com/Mehi001/-oT-persona.git`) hazırdır; son dəyişikliklərin commit və `git push -u origin main` edilməsi təsdiqi.
 
 ---
 
 ## 6. Növbəti Konkret Addım
 
-1. Layihə sahibindən `PM/şəxsiyət.md`-nin çatışmayan üst bölməsini + `TSK-006` üzrə 5 rolun təsdiqini + `D1–D3, D6` qərarlarını almaq.
-2. PM-i və təsdiqlənmiş 5 rolu (xüsusilə `TMP-MKT-001` bazar araşdırması və Dalğa 1 komandalarını) dərhal aktivləşdirmək.
-3. Uzaq Git URL təqdim edildikdə `git push` etmək.
+1. Layihə sahibindən `PM` Faiqin aktivləşdirmə razılığını, `TSK-007` limitlər matrisi + `ŞƏXSİYYƏT.md` hazırlıq icazəsini və CTO-nun `Q-T1..Q-T6` cavablarını almaq.
+2. Faiqi (PM) aktivləşdirib ilk brifinqi vermək; Səadət xanıma təsdiqlənən rolların `ŞƏXSİYYƏT.md` fayllarını hazırlamaq.
