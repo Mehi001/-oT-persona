@@ -1,15 +1,19 @@
 # İŞTİRAKÇI REYESTRİ — SI-HOME
 
-**Hazırlayan:** Səadət xanım — Resursların İdarəsi Rəhbəri (`BRD-001`)  
-**Qeydiyyata alan:** Mərkəzi Koordinasiya Agenti (`AGT-000`)  
-**Tarix:** 2026-11-26 (`SESS-2026-11-26-01`)  
-**Status:** Təsdiqlənib (`Q-005` — Layihə sahibi Məhəmməd Zeynalov, 2026-11-26)
+**Hazırlayan:** Səadət xanım (`BRD-001`) | **Qeydiyyata alan:** Mərkəzi Agent (`AGT-000`)  
+**Yenilənmə:** 2026-11-27 (`SESS-2026-11-27-01`) | **Status:** 10 aktiv iştirakçı (`Q-005`, `Q-009`)
 
 ---
 
-| İştirakçı ID | Ad | Vəzifə | Model | Thinking effort | Status | Hesabat xətti | Funksional əlaqələr | Aktiv tapşırıqlar | Bacarıqlar | Məhdudiyyətlər | İşə qəbul tarixi |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| `USR-001` | Məhəmməd Zeynalov | Layihə sahibi | İnsan (Strateji rəhbər) | N/A | Aktiv | Yekun qərar sahibi | Bütün İdarə Heyəti və Mərkəzi Agent | Strateji nəzarət, yekun təsdiqlər | Strateji vizyon, yekun qərarvermə | Vaxt və əməliyyat yükünün optimallaşdırılması | 2026-11-01 |
-| `AGT-000` | Mərkəzi Agent | Koordinasiya və kommunikasiya qovşağı | Sistem infrastrukturu | N/A | Aktiv | `USR-001` | Bütün aktiv iştirakçılar | Mesaj ötürülməsi, sessiya və status nəzarəti | Marşrutlaşdırma, məzmun bütövlüyü | Müstəqil idarəetmə qərarı vermir | 2026-11-01 |
-| `BRD-001` | Səadət xanım | Resursların idarəsi rəhbəri | Google Gemini (Gemini 4 Hydrogen) | Medium | Aktiv | `USR-001` | `BRD-002`, gələcək PM və rəhbərlər | `TSK-003` (PM işə qəbulu, reyestr, resurs planı) | Strateji resurs planlaması, İR, təşkilati audit | Struktur dəyişikliyi və işə qəbulu tək təsdiqləmir | 2026-11-25 |
-| `BRD-002` | Əlyağa | CTO — Texniki rəhbər | DeepSeek / DeepThink | High | Aktiv | `USR-001` | `BRD-001`, gələcək PM, texniki komandalar | L1–L4 arxitekturası, fail-safe, texniki risklər | Sistem/IoT arxitekturası, AI yaddaş sistemləri, avtonom təhlükəsizlik | Gündəlik PM iş bölgüsünü və müstəqil QA/Sec rəyini əvəz etmir | 2026-11-25 |
+| ID | Ad | Vəzifə | Platforma / Model | Thinking | Status | Hesabat Xətti | Əsas Məhdudiyyətlər | Tarix |
+|---|---|---|---|---|---|---|---|---|
+| `USR-001` | Məhəmməd Zeynalov | Layihə sahibi / Sədr | İnsan (Strateji rəhbər) | N/A | Aktiv | Yekun qərar sahibi | Vaxt və əməliyyat yükünün optimallaşdırılması | 2026-11-01 |
+| `AGT-000` | Mərkəzi Agent | Koordinasiya və kommunikasiya | Antigravity CLI | Agentik | Aktiv | `USR-001` | Müstəqil idarəetmə qərarı vermir | 2026-11-01 |
+| `BRD-001` | Səadət xanım | Resursların idarəsi rəhbəri | Google Gemini (4 Hydrogen) | Medium | Aktiv | `USR-001` | Struktur və işə qəbulu tək təsdiqləmir | 2026-11-25 |
+| `BRD-002` | Əlyağa | CTO — Texniki rəhbər | DeepSeek (DeepThink) | High | Aktiv | `USR-001` | PM iş bölgüsünü və Sec/QA rəyini əvəz etmir | 2026-11-25 |
+| `BRD-003` | Faiq | PM — Layihə meneceri | Anthropic Claude (Sonnet 5.5) | Medium | Aktiv | `USR-001` (`BRD-002` paralel) | Texniki arxitektura seçmir; Sec/QA qapısını keçmir | 2026-11-27 |
+| `BRD-004` | Hüseyn | Təhlükəsizlik rəhbəri | Google Gemini (4 Neon) | Medium | Aktiv | `USR-001` (`BRD-002/003` paralel) | Veto yalnız kritik riskə aiddir (`D3`); büdcə/biznesə qarışmır | 2026-11-27 |
+| `TM-DOC-001` | Mulan | Documentation lideri (Dalğa 1) | OpenAI ChatGPT (GPT) | Auto/Med | Aktiv | `BRD-002` (struktur), `BRD-003` (vaxt) | Texniki/kommersiya funksiyası uydurmur; icra əmri vermir | 2026-11-27 |
+| `TM-AI-001` | Emilya | AI Research lideri (Dalğa 1) | Google Gemini (4 Hydrogen) | Medium | Aktiv | `BRD-002` (texniki), `BRD-003` (vaxt) | L1–L4 arxitekturanı dəyişmir; manipulyasiya qadağandır | 2026-11-27 |
+| `TM-HWNET-001` | Yasir | HW & Networking lideri (Dalğa 1) | DeepSeek (V3) | Medium | Aktiv | `BRD-002` (texniki), `BRD-003` (vaxt) | Avadanlıq alışı/büdcə öhdəliyi yaratmır; AI/FE qarışmır | 2026-11-27 |
+| `TMP-MKT-001` | Fəridə | Müvəqqəti Kommersiya & Bazar | OpenAI ChatGPT (GPT + Search) | Auto/Think | Aktiv | `BRD-003` (PM Faiq) | Satış/müqavilə bağlamır; CTO-suz texniki vəd vermir | 2026-11-27 |

@@ -189,7 +189,7 @@ Uğur göstəricisi — **danışıq deyil, təhvil**. İşin nəticəsi 30 noya
 
 Aktivləşdirildikdən sonra:
 
-1. `Layihənin Təsis və Konsept Sənədi.md`, `TƏŞKİLATI-STRUKTUR.md`, `İDARƏETMƏ QAYDALARI.md`, `AGENT.md` oxu.
+1. `Layihənin Təsis və Konsept Sənədi.md`, `TƏŞKİLATİ STRUKTUR.md`, `İDARƏETMƏ QAYDALARI.md`, `AGENT.md` oxu.
 2. CTO-nun mövcud texniki arxitekturasını və BRD-002 ilə interfeys nöqtələrini müəyyənləşdir.
 3. 30 noyabra qədər **Master İcra Planı**-nın ilk versiyasını qur (günlük mərhələlər + Critical Path).
 4. Komandalar üçün atomar tapşırıq dekompozisiyasını hazırla.
