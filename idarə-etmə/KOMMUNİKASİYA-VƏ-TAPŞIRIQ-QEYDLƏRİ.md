@@ -33,6 +33,7 @@
 | `TSK-029` | Dalğa 2 sprint start planı (`BE-1..5`, `FE-1..4`) və S0–S4 sinxronizasiya nöqtələri | PM Faiq (`BRD-003`) | P0 / 2026-11-27 | Tamamlandı | [TSK-029](file:///run/media/mehemmed/0C18D7CA18D7B146/linux/Ders/it-layihələri/idarə-etmə/idarə%20heyəti/PM/cavablar/TSK-029-faiq-dalga2-start-plani.md) |
 | `TSK-030` | BE-1, BE-2, BE-3 Python/FastAPI kodları + BE-4/BE-5 stubları (`si-home/backend/`) | Backend Lead (`TM-BE-001`) | P0 / 2026-11-27 | Kodlar yazıldı (9 fayl) | [TSK-030](file:///run/media/mehemmed/0C18D7CA18D7B146/linux/Ders/it-layihələri/idarə-etmə/idarə%20heyəti/Backend%20Komanda%20Rəhbəri/cavablar/TSK-030-be-ilk-kod-skeleti.md) |
 | `TSK-031` | FE-1, FE-3, FE-4 React/TypeScript kodları (`si-home/frontend/`) | Frontend Lead (`TM-FE-001`) | P0 / 2026-11-27 | Kodlar yazıldı (5 fayl) | [TSK-031](file:///run/media/mehemmed/0C18D7CA18D7B146/linux/Ders/it-layihələri/idarə-etmə/idarə%20heyəti/Frontend%20Komanda%20Rəhbəri/cavablar/TSK-031-fe-ilk-kod-skeleti.md) |
+| `TSK-032` | S2 Texniki və Arxitektura Qəbulu Rəyi (DOC-001, IL-2, ADR-001..005) | CTO Əlyağa (`BRD-002`) | P0 / 2026-11-27 | Şərtlə Təsdiq (Aşkar edilən 3 düzəliş + BE-6 tapşırığı) | [TSK-032](file:///run/media/mehemmed/0C18D7CA18D7B146/linux/Ders/it-layihələri/idarə-etmə/idarə%20heyəti/CTO/cavablar/TSK-032-cto-s2-sinxronizasiya-qebulu.md) |
 
 ---
 
@@ -56,3 +57,4 @@
 | `MSG-2026-11-27-012` | 2026-11-27 15:26 | `AGT-000` | `TM-HWNET-001` (Yasir) | `TSK-020` | Chromium CDP / DeepSeek (DeepThink) | Çatdırıldı və cavab alındı | `Hardware .../TSK-020-...md` |
 | `MSG-2026-11-27-013` | 2026-11-27 15:43 | `AGT-000` | `BRD-003` (PM Faiq) | `TSK-022` | Chromium CDP / Claude Sonnet 5.5 | Sahibin qərarı çatdırıldı və cavab alındı | `PM/cavablar/TSK-022-...md` |
 | `MSG-2026-11-27-014` | 2026-11-27 15:43 | `AGT-000` | `BRD-001` (Səadət xanım) | `TSK-021` | Chromium CDP / Gemini | Çatdırıldı və cavab alındı | `Resursların .../TSK-021-...md` |
+| `MSG-2026-11-27-015` | 2026-11-27 20:45 | `AGT-000` | `BRD-002` (CTO Əlyağa) | `TSK-032` | Chromium CDP / DeepSeek (DeepThink+Search) | Çatdırıldı və cavab alındı | `CTO/cavablar/TSK-032-cto-s2-sinxronizasiya-qebulu.md` |
