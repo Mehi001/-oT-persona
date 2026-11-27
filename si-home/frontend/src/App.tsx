@@ -3,18 +3,44 @@ import DashboardPage from "./features/dashboard/DashboardPage";
 import ContextMemoryPage from "./features/context/ContextMemoryPage";
 import ApprovalFlow, { ApprovalRequest } from "./features/approval/ApprovalFlow";
 import LatencyBadge from "./shared/components/LatencyBadge";
-import FailSafeBannerStub from "./shared/components/FailSafeBannerStub";
+import FailSafeBanner from "./shared/components/FailSafeBanner";
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<"dashboard" | "context" | "approvals">("dashboard");
   const [approvals, setApprovals] = useState<ApprovalRequest[]>([]);
   const [latency, setLatency] = useState<number | null>(42.5);
+  const [failSafeActive, setFailSafeActive] = useState<boolean>(false);
+  const [failSafeReason, setFailSafeReason] = useState<string>("");
 
   useEffect(() => {
+    // 1. Gözləyən təsdiqlər
     fetch("/api/approvals")
       .then((res) => (res.ok ? res.json() : []))
       .then((data) => setApprovals(data))
       .catch(() => setApprovals([]));
+
+    // 2. Status və Fail-Safe yoxlanışı
+    const checkStatus = () => {
+      fetch("/api/dashboard/status")
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (data) {
+            setLatency(data.latencyMs ?? 42.5);
+            if (data.system === "safe_mode") {
+              setFailSafeActive(true);
+              setFailSafeReason(data.failSafeReason || "Watchdog / Təhlükəsizlik tətiyi");
+            } else {
+              setFailSafeActive(false);
+              setFailSafeReason("");
+            }
+          }
+        })
+        .catch(() => {});
+    };
+
+    checkStatus();
+    const interval = setInterval(checkStatus, 3000);
+    return () => clearInterval(interval);
   }, []);
 
   const handleDecision = async (id: string, decision: "approved" | "rejected") => {
@@ -28,9 +54,21 @@ export default function App() {
     }
   };
 
+  const handleRecoverFailSafe = async () => {
+    const res = await fetch("/api/failsafe/recover", { method: "POST" });
+    if (res.ok) {
+      setFailSafeActive(false);
+      setFailSafeReason("");
+    }
+  };
+
   return (
     <div className="min-h-screen flex flex-col">
-      <FailSafeBannerStub active={false} />
+      <FailSafeBanner
+        active={failSafeActive}
+        reason={failSafeReason}
+        onRecover={handleRecoverFailSafe}
+      />
 
       <header className="border-b bg-white px-6 py-4 flex items-center justify-between shadow-sm">
         <div className="flex items-center space-x-4">

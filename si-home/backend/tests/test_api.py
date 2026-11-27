@@ -1,5 +1,7 @@
 from fastapi.testclient import TestClient
 from app.main import app
+from app.core.fail_safe import fail_safe_controller
+from app.core.memory_isolation import ContextLeakageFilter, memory_isolation_manager
 
 client = TestClient(app)
 
@@ -17,7 +19,7 @@ def test_dashboard_status():
     response = client.get("/api/dashboard/status")
     assert response.status_code == 200
     data = response.json()
-    assert data["system"] == "online"
+    assert data["system"] in ["online", "degraded", "safe_mode"]
     assert data["activeAgents"] == 12
     assert "pendingApprovals" in data
     assert "latencyMs" in data
@@ -35,14 +37,12 @@ def test_context_memories():
 
 def test_approvals_and_decision():
     """Sinif C təsdiq sorğusu və qərar qəbulu mexanizmi yoxlanılır."""
-    # 1. Gözləyən sorğunu oxu
     resp = client.get("/api/approvals")
     assert resp.status_code == 200
     approvals = resp.json()
     assert len(approvals) >= 1
     target_id = approvals[0]["id"]
 
-    # 2. Qərar göndər
     dec_resp = client.post(
         f"/api/approvals/{target_id}/decision",
         json={"decision": "approved"},
@@ -78,3 +78,44 @@ def test_vlan_security_allowed():
     response = client.post("/rpc", json=payload, headers=headers)
     assert response.status_code == 200
     assert response.json()["jsonrpc"] == "2.0"
+
+
+def test_fail_safe_controller_and_endpoints():
+    """BE-5: Fail-Safe v1 nəzarətçisi və API idarəetməsi yoxlanılır."""
+    fail_safe_controller.recover()
+    assert fail_safe_controller.get_state().value == "normal"
+
+    # API vasitəsilə təhlükəsizlik rejimini aktivləşdir
+    trig_resp = client.post(
+        "/api/failsafe/trigger",
+        params={"reason": "Test kritik hadisə"},
+    )
+    assert trig_resp.status_code == 200
+    assert trig_resp.json()["status"] == "safe_mode"
+
+    # Dashboard-da statusun safe_mode olmasını yoxla
+    status_resp = client.get("/api/dashboard/status")
+    assert status_resp.json()["system"] == "safe_mode"
+
+    # Sistemi bərpa et
+    rec_resp = client.post("/api/failsafe/recover")
+    assert rec_resp.status_code == 200
+    assert rec_resp.json()["status"] == "normal"
+
+    # Yenidən dashboard statusunu yoxla
+    status_resp_after = client.get("/api/dashboard/status")
+    assert status_resp_after.json()["system"] == "online"
+
+
+def test_memory_isolation_and_leakage_filter():
+    """BE-4: ADR-003 sızma filtri və yaddaş izolyasiyası yoxlanılır."""
+    raw_text = "Mənim parol: SecretPass123 və kartım 4169-1234-5678-9012 burada saxlanılsın"
+    sanitized = ContextLeakageFilter.sanitize(raw_text)
+    assert "SecretPass123" not in sanitized
+    assert "4169-1234-5678-9012" not in sanitized
+    assert "[REDACTED_SENSITIVE]" in sanitized
+
+    # İki istifadəçi kontekstinin izolyasiyası
+    memory_isolation_manager.allocate("USR-001", "key-a", {"val": "A"})
+    memory_isolation_manager.allocate("USR-002", "key-b", {"val": "B"})
+    assert memory_isolation_manager.verify_isolation("USR-001", "USR-002") is True
