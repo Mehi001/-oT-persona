@@ -15,6 +15,7 @@
 | `Q-008` | `Q-T1` (5 səhifəlik ADR icmalı), `Q-T2` (hibrid veto), `Q-T4` (`PM` hazır), `Q-T3/T5/T6` təxirə salındı | 2026-11-26 |
 | `Q-009` | Token optimizasiyası + PM Faiq (`BRD-003`) və 5 yeni rolun (`BRD-004`, `TM-DOC-001`, `TM-AI-001`, `TM-HWNET-001`, `TMP-MKT-001`) aktivləşdirilməsi və Dalğa 1 startı | 2026-11-27 |
 | `Q-010` | Hüseyn tərəfindən ADR-002 və ADR-003 "Şərtlə Təsdiq" edildi (Fail-Safe v1 pre-execution guardrails tələbi); PM Faiq P-12/P-13-ü Master Plana daxil etdi | 2026-11-27 |
+| `Q-011` | Layihə Sahibi (`USR-001`) Strateji Direktivi: Dalğa 2 (Backend və Frontend) startı dayandırıldı və donduruldu; Dalğa 1 (Araşdırma, Arxitektura, Sənədləşmə təməlləri: Mulan, Yasir, Emilya, CTO, Hüseyn) tam bağlanır; Səadət xanım Tam Büdcə Profilini təqdim etdi (`TSK-021`) | 2026-11-27 |
 
 ---
 
@@ -28,11 +29,12 @@
 
 ## 3. Bu Gündüz Sessiyasında Tamamlanan İşlər (`SESS-2026-11-27-02`)
 
-- **Chromium CDP (Port 9222) Aktivləşdirildi:** Bütün 4 AI platforması (Claude Sonnet 5.5 Medium, Gemini Neon/Hydrogen Medium, DeepSeek DeepThink High, ChatGPT Auto/Think) canlı əlaqələndirildi.
-- **Təhlükəsizlik Auditi Alındı (`TSK-018`):** Hüseyn ADR-002 və ADR-003-ü "Şərtlə təsdiq" etdi. Sinif B fiziki idarəetmələrinə sərt hədd (guardrails), fail-stop pre-execution qapısı və silinmə zamanı kontekst filtrasiyası şərtləri qoyuldu.
-- **PM İnteqrasiyası və Kritik Yol Xəbərdarlığı (`TSK-017`):** PM Faiq P-12 və P-13-ü Master Plana şərti daxil etdi; saat 15:00 Dalğa 2 açılışı üçün Yasirin latency büdcəsi və interfeys müqaviləsinin (IL-2) kritik zəruriliyini bildirdi.
-- **D1 Master Skeletinə ADR İnteqrasiyası (`TSK-019`):** Mulana CTO-nun TSK-011 sənədi tam ötürüldü; DOC-001 v0.2 yenilənməsi icradadır.
-- **IL-2 İcraya Verildi (`TSK-020`):** Yasirə Hardware ↔ Networking interfeys müqaviləsi və sub-100ms latency büdcəsi tapşırığı göndərildi.
+- **Chromium CDP (Port 9222) Tam Əlaqələndirildi:** Bütün 4 AI platformasında canlı avtomatlaşdırma təmin edildi.
+- **Təhlükəsizlik Auditi Alındı (`TSK-018`):** Hüseyn ADR-002 və ADR-003-ü "Şərtlə təsdiq" etdi (pre-execution guardrails tələbi).
+- **D1 Master Skeleti Tamamlandı (`TSK-019`):** Mulan 30 KB-lıq `DOC-001 v0.2` tam skeletini və ADR inteqrasiyasını təhvil verdi.
+- **Hardware↔Networking Müqaviləsi və Latency Büdcəsi Alındı (`TSK-020`):** Yasir Capability-based DAL v0.1 JSON/RPC müqaviləsini, A/B/C şəbəkə seqmentasiyasını və sub-100ms gecikmə (worst-case 70ms + 30ms margin) büdcəsini təhvil verdi.
+- **Dalğa 2 Donduruldu və Dalğa 1 Fokusu Quruldu (`TSK-022`):** PM Faiq Sahibin qərarı ilə Dalğa 2-ni dondurdu, Dalğa 1-in bağlanması üçün B1..B5 blokerlərini və risk matrisini rəsmiləşdirdi.
+- **Tam Büdcə Profili Təqdim Edildi (`TSK-021`):** Səadət xanım AI API tokenləri, Edge/Cloud infrastrukturu, istehsalat və ehtiyat xərclərini əhatə edən tam büdcə profilini təhvil verdi.
 
 ---
 
