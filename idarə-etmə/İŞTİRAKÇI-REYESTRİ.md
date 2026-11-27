@@ -1,7 +1,7 @@
 # İŞTİRAKÇI REYESTRİ — SI-HOME
 
 **Hazırlayan:** Səadət xanım (`BRD-001`) | **Qeydiyyata alan:** Mərkəzi Agent (`AGT-000`)  
-**Yenilənmə:** 2026-11-27 (`SESS-2026-11-27-01`) | **Status:** 10 aktiv iştirakçı (`Q-005`, `Q-009`)
+**Yenilənmə:** 2026-11-27 (`SESS-2026-11-27-02`) | **Status:** 12 aktiv iştirakçı (`Q-005`, `Q-009`, `Q-012`)
 
 ---
 
@@ -17,3 +17,5 @@
 | `TM-AI-001` | Emilya | AI Research lideri (Dalğa 1) | Google Gemini (4 Hydrogen) | Medium | Aktiv | `BRD-002` (texniki), `BRD-003` (vaxt) | L1–L4 arxitekturanı dəyişmir; manipulyasiya qadağandır | 2026-11-27 |
 | `TM-HWNET-001` | Yasir | HW & Networking lideri (Dalğa 1) | DeepSeek (V3) | Medium | Aktiv | `BRD-002` (texniki), `BRD-003` (vaxt) | Avadanlıq alışı/büdcə öhdəliyi yaratmır; AI/FE qarışmır | 2026-11-27 |
 | `TMP-MKT-001` | Fəridə | Müvəqqəti Kommersiya & Bazar | OpenAI ChatGPT (GPT + Search) | Auto/Think | Aktiv | `BRD-003` (PM Faiq) | Satış/müqavilə bağlamır; CTO-suz texniki vəd vermir | 2026-11-27 |
+| `TM-BE-001` | Backend Lead | Backend Komanda Rəhbəri (Dalğa 2) | DeepSeek (V3 / DeepThink) | High/Med | Aktiv | `BRD-002` (texniki), `BRD-003` (vaxt) | `contracts/` sxemini CTO-suz dəyişmir; yalnız işçi heyəti kod yazır | 2026-11-27 |
+| `TM-FE-001` | Frontend Lead | Frontend Komanda Rəhbəri (Dalğa 2) | OpenAI ChatGPT (GPT) | Medium | Aktiv | `BRD-002` (texniki), `BRD-003` (vaxt) | C sinfi təsdiqini ləğv etmir; yalnız işçi heyəti kod yazır | 2026-11-27 |

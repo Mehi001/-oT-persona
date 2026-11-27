@@ -16,6 +16,7 @@
 | `Q-009` | Token optimizasiyası + PM Faiq (`BRD-003`) və 5 yeni rolun (`BRD-004`, `TM-DOC-001`, `TM-AI-001`, `TM-HWNET-001`, `TMP-MKT-001`) aktivləşdirilməsi və Dalğa 1 startı | 2026-11-27 |
 | `Q-010` | Hüseyn tərəfindən ADR-002 və ADR-003 "Şərtlə Təsdiq" edildi (Fail-Safe v1 pre-execution guardrails tələbi); PM Faiq P-12/P-13-ü Master Plana daxil etdi | 2026-11-27 |
 | `Q-011` | Layihə Sahibi (`USR-001`) Strateji Direktivi: Dalğa 2 (Backend və Frontend) startı dayandırıldı və donduruldu; Dalğa 1 (Araşdırma, Arxitektura, Sənədləşmə təməlləri: Mulan, Yasir, Emilya, CTO, Hüseyn) tam bağlanır; Səadət xanım Tam Büdcə Profilini təqdim etdi (`TSK-021`) | 2026-11-27 |
+| `Q-012` | Avadanlıqlı büdcə ssenarisi ($499.52) təsdiqləndi; Dalğa 2 (`TM-BE-001`, `TM-FE-001`) işə salındı; İdarə Heyəti kod yazmır, yalnız işçi heyəti kod yazır; `si-home/` monorepo və `contracts/il-2-device.json` quruldu | 2026-11-27 |
 
 ---
 

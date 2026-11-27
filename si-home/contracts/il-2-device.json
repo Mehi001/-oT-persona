@@ -1,0 +1,28 @@
+{
+  "schema_version": "0.1.0",
+  "source": "IL-2-Hardware-Network-Muqavilesi-v0.1.md (TM-HWNET-001 Yasir)",
+  "latency_budget": {
+    "target_e2e_ms": 100,
+    "worst_case_ms": 70,
+    "margin_ms": 30,
+    "offline_max_ms": 120,
+    "watchdog_timeout_ms": 500
+  },
+  "vlans": {
+    "A": { "vlan": 10, "purpose": "Kritik sensorlar + lokal edge", "ports": ["UDP 5000-5099", "TCP 8883 mTLS"] },
+    "B": { "vlan": 20, "purpose": "Məişət cihazları", "ports": ["UDP 5100-5199", "TCP 8883 mTLS"] },
+    "C": { "vlan": 30, "purpose": "Kənar / qonaq cihazlar (izolyasiya)", "ports": ["TCP 5200-5299"] }
+  },
+  "rpc_methods": [
+    "device.command.execute",
+    "device.state.get",
+    "device.telemetry.stream"
+  ],
+  "error_codes": {
+    "-32001": "capability_unsupported",
+    "-32002": "auth_failed",
+    "-32003": "timeout",
+    "-32004": "degraded_mode_unauthorized",
+    "-32005": "physical_device_failure"
+  }
+}
