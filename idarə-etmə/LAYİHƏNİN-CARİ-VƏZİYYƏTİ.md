@@ -28,15 +28,13 @@
 
 - **Sənədlər (`idarə-etmə/sənədlər/`):** `DOC-001 v0.2` (30KB), `FIN-BUD-001` (Büdcə), `IL-2 v0.1` (JSON-RPC + VLAN + <100ms latency), `SEC-AUD-001` (Audit).
 - **Kod Bazası (`si-home/`):**
-  - `contracts/il-2-device.json` (Mənbə həqiqəti)
-  - `backend/app/` (9 Python/FastAPI faylı: `rpc/`, `core/security.py`, `core/middleware/latency.py`, `main.py` + `memory_isolation.py`/`fail_safe.py` stubları)
-  - `frontend/src/` (5 React/TS faylı: `DashboardPage.tsx`, `ContextMemoryPage.tsx`, `ApprovalFlow.tsx`, `LatencyBadge.tsx`, `FailSafeBannerStub.tsx`)
+  - `contracts/il-2-device.json` və `contracts/backend-frontend.yaml` (Mənbə həqiqəti və OpenAPI 3.1)
+  - `backend/app/` (FastAPI tam xidmət: `rpc/`, `core/security.py`, `core/middleware/latency.py`, `core/fail_safe.py`, `core/memory_isolation.py`, `main.py`, 8 keçən `pytest` testi)
+  - `frontend/src/` (React/TS tam işlək prototip: `DashboardPage.tsx`, `ContextMemoryPage.tsx`, `ApprovalFlow.tsx`, `LatencyBadge.tsx`, `FailSafeBanner.tsx`, `App.tsx`, Vite və TS konfiqurasiyası)
 
 ---
 
-## 4. Sıradakı Addımlar (Növbəti Sessiya)
+## 4. Sıradakı Addımlar (S2 və Dalğa 3 QA)
 
-1. **S1 Kontrakt Donması & Lokal Testlər:** `backend-frontend.yaml` (OpenAPI) yaradılması, `FE-2` mock qatının bağlanması, `backend` Python və `frontend` Vite/TS əsas konfiqurasiya fayllarının (`pyproject.toml`, `package.json`) yazılıb lokal test edilməsi.
-2. **B3 / B5 Bağlanması:** Emilya ↔ Hüseyn guardrails detalları + Yasirin `IL-2`-yə CTO-nun 2 sənəd əlavəsini (adapter gecikməsi, 500ms watchdog) yazması → sonra `BE-4/5` və `FE-4` stublarının açılması.
-3. **S2 Plan–Kod Sinxronizasiyası & Dalğa 3 (QA):** PM Faiq və CTO ilə kod–plan uyğunluğu yoxlaması; `TM-QA-001` (Testing/QA) rolunun aktivləşdirilməsi hazırlığı.
-4. **Açıq Qərarlar:** `P-13` (SDK endpointləri bu sprintdə çıxarılıbmı / dondurulurmu?) və Hüquqi Danışman vakansiyası.
+1. **İdarə Heyəti Sinxronizasiyası (`S2`):** PM Faiq və CTO Əlyağa ilə kod–plan uyğunluğu təsdiqi və hüquqi/təhlükəsizlik rəyinin yekunlaşdırılması.
+2. **Dalğa 3 Aktivləşdirilməsi:** `TM-QA-001` test və keyfiyyət komandasının işə cəlb edilməsi.
