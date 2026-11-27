@@ -1,0 +1,1 @@
+İdarə heyətində (BRD) hazırda 
