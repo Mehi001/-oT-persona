@@ -21,17 +21,26 @@ ALLOWED_VLAN_TRANSITIONS: dict[int, set[int]] = {
 class VLANBoundaryMiddleware(BaseHTTPMiddleware):
     """Hər sorğuda VLAN sərhədini yoxlayır və default-deny tətbiq edir."""
 
+    EXEMPT_PATHS = {"/health", "/docs", "/openapi.json"}
+
     async def dispatch(
         self, request: Request, call_next: Callable[[Request], Awaitable]
     ):
+        if request.url.path in self.EXEMPT_PATHS:
+            return await call_next(request)
+
+        # /api/ sorğuları frontend/istifadəçi kontekstində (VLAN B / 20) qəbul edilə bilər
         vlan_header = request.headers.get("X-VLAN-ID")
         if vlan_header is None:
-            return self._deny("VLAN ID təqdim edilməyib")
-
-        try:
-            source_vlan = int(vlan_header)
-        except ValueError:
-            return self._deny("Yanlış VLAN ID formatı")
+            if request.url.path.startswith("/api/"):
+                source_vlan = VLAN_B
+            else:
+                return self._deny("VLAN ID təqdim edilməyib")
+        else:
+            try:
+                source_vlan = int(vlan_header)
+            except ValueError:
+                return self._deny("Yanlış VLAN ID formatı")
 
         target_header = request.headers.get("X-Target-VLAN")
         target_vlan = source_vlan
