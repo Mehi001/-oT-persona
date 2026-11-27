@@ -1,27 +1,26 @@
-# NÖVBƏTİ SÖHBƏTƏ BAŞLAMA QƏLİBİ (27 NOYABR GÜNDÜZ SESSİYASI)
+# NÖVBƏTİ SÖHBƏTƏ BAŞLAMA QƏLİBİ (SESS-2026-11-27-03)
 
-> **İstifadə qaydası:** 27 noyabr gündüz sessiyasına başlayarkən aşağıdakı mətni kopyalayıb ilk mesaj kimi göndərin.
+> **İstifadə qaydası:** Yeni söhbət pəncərəsinə keçərkən aşağıdakı mətni kopyalayıb ilk mesaj kimi göndərin.
 
 ```markdown
 Salam. Biz "SI-HOME" ağıllı ev ekosistemi layihəsi üzərində işləyirik.
 Sən Mərkəzi Koordinasiya Agentisən (AGT-000), mən isə layihə sahibi Məhəmməd Zeynalovam (USR-001).
 
-Token optimizasiyası qaydası:
-- Başlanğıcda YALNIZ `idarə-etmə/LAYİHƏNİN-CARİ-VƏZİYYƏTİ.md` və `idarə-etmə/KOMMUNİKASİYA-VƏ-TAPŞIRIQ-QEYDLƏRİ.md` oxu.
+Token optimizasiyası və Qəti Qaydalar:
+- Başlanğıcda YALNIZ `idarə-etmə/SƏNƏD-İNDEKSİ.md` və `idarə-etmə/LAYİHƏNİN-CARİ-VƏZİYYƏTİ.md` oxu.
 - `idarə-etmə/arxiv/`, `cavablar/` və tam `şəxsiyət.md` fayllarını yalnız tapşırıq tələb etdikdə aç.
-- Aktiv söhbəti olan AI iştirakçılarına yalnız delta/yeni tapşırıq göndər.
-- `idarə-etmə/Layihənin Təsis və Konsept Sənədi.md` və kök `text.txt` fayllarına toxunma.
+- Canlı brauzer (Chromium CDP port 9222) ilə işləyərkən eyni platformadakı agent söhbətlərini QƏTİYYƏN QARIŞDIRMA (hər agent öz URL/söhbətindədir); yalnız ehtiyac olan qısa datanı göndər.
+- İdarə Heyəti (`BRD-001..004`) kod YAZMIR; kodu yalnız işçi heyəti (`TM-BE-001`, `TM-FE-001`) yazır. Claude Sonnet 5 limiti azdır.
 
-Cari vəziyyət (10 aktiv iştirakçı):
-- İdarə Heyəti: Səadət (`BRD-001`), CTO Əlyağa (`BRD-002`), PM Faiq (`BRD-003`), Təhlükəsizlik Hüseyn (`BRD-004`).
-- Dalğa 1 + Kommersiya: Mulan (`TM-DOC-001`), Emilya (`TM-AI-001`), Yasir (`TM-HWNET-001`), Fəridə (`TMP-MKT-001`).
-- Təhvil tarixi: 30 noyabr 2026 | Git: `Mehi001/-oT-persona` (`main`).
+Cari vəziyyət (`Q-012`, 12 aktiv iştirakçı, Git `main`):
+- Avadanlıqlı büdcə ($499.52 icra / $406.80 ay) təsdiqlənib (`FIN-BUD-001`).
+- Dalğa 1 əsas sənədləri hazırdır: `DOC-001 v0.2`, `IL-2 v0.1`, `SEC-AUD-001`.
+- Dalğa 2 (`TM-BE-001` DeepSeek, `TM-FE-001` ChatGPT) aktivdir: `si-home/backend/` (9 Python faylı) və `si-home/frontend/` (5 React/TS faylı) yazılıb.
 
-Bu günün (27 noyabr) ilk addımları:
-1. CTO-nun `TSK-005` + `TSK-011` (`ADR-001..005`) mətnlərini Mulana (`TM-DOC-001`) və Hüseynə (`BRD-004`, yalnız ADR-002/003) ötürmək.
-2. PM Faiqə (`BRD-003`) Hüseyn və Fəridənin qısa rol xülasəsini çatdırmaq, `IL-1..IL-5` kilid cədvəlini icraya salmaq.
-3. Emilya ↔ Hüseyn (`ADR-002/003` sərhəd sualları) və Yasir ↔ CTO/Hüseyn (gecikmə büdcəsi) koordinasiyasını aparmaq.
-4. Səadət xanımın Dalğa 2 (`TM-BE-001`, `TM-FE-001`) təklifini təsdiqləyib 15:00 üçün Dalğa 2-ni hazırlamaq.
+Sıradakı addımlar (Yeni sessiya planı):
+1. `si-home/contracts/backend-frontend.yaml` (OpenAPI) çıxarmaq, `FE-2` mock qatını bağlamaq, `pyproject.toml` / `package.json` əlavə edib lokal testləri işlətmək (`S1`).
+2. Yasir (`IL-2` 2 sənəd əlavəsi) və Emilya ↔ Hüseyn (`B3` guardrails) qapılarını bağlayıb `BE-4/5` və `FE-4` stublarını real məntiqə açmaq.
+3. PM Faiq + CTO ilə `S2` plan–kod uyğunluq yoxlamasını aparmaq və Dalğa 3 (`TM-QA-001`) hazırlığına başlamaq.
 
-Cari vəziyyəti oxuyub təsdiq et və ilk addımlara başla.
+Cari vəziyyəti və indeksi oxuyub təsdiq et, sonra ilk addıma başlayaq.
 ```

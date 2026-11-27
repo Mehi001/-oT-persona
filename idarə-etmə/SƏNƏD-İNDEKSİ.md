@@ -31,3 +31,12 @@
 - `Documentation Komanda Rəhbəri/cavablar/` — D1 Skelet v0.1 (`TSK-013`), v0.2 (`TSK-019`)
 - `Hardware & Networking Komanda Rəhbəri/cavablar/` — DAL v0.1 (`TSK-015`), IL-2 & Latency (`TSK-020`)
 - `Kommersiya Hazırlığı və Bazar Araşdırması Rəhbəri/cavablar/` — Bazar & Rəqiblər (`TSK-016`)
+- `Backend Komanda Rəhbəri/cavablar/` — İlk Python/FastAPI kodları (`TSK-030`)
+- `Frontend Komanda Rəhbəri/cavablar/` — İlk React/TS kodları (`TSK-031`)
+
+---
+
+## 4. Kod Bazası (`si-home/`)
+- **Kontraktlar:** [il-2-device.json](file:///run/media/mehemmed/0C18D7CA18D7B146/linux/Ders/it-layihələri/si-home/contracts/il-2-device.json)
+- **Backend (`si-home/backend/app/`):** `main.py`, `rpc/{errors,schemas,methods}.py`, `core/security.py`, `core/middleware/latency.py`, `domain/device/service.py`, `core/{memory_isolation,fail_safe}.py` (stub)
+- **Frontend (`si-home/frontend/src/`):** `features/dashboard/DashboardPage.tsx`, `features/context/ContextMemoryPage.tsx`, `features/approval/ApprovalFlow.tsx`, `shared/components/{LatencyBadge,FailSafeBannerStub}.tsx`

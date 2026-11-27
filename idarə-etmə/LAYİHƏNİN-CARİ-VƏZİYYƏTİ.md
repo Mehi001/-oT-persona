@@ -1,46 +1,42 @@
 # LAYİHƏNİN CARİ VƏZİYYƏTİ — SI-HOME
 
-**Son yenilənmə:** 2026-11-27 15:28 | **Sessiya:** `SESS-2026-11-27-02` | **Məsul:** `AGT-000` | **Sahib:** Məhəmməd Zeynalov (`USR-001`)  
-*(Ətraflı tarixçə: [SESSIYA-SONU-HESABATI-2026-11-27-gece.md](file:///run/media/mehemmed/0C18D7CA18D7B146/linux/Ders/it-layihələri/idarə-etmə/arxiv/sessiyalar/SESSIYA-SONU-HESABATI-2026-11-27-gece.md))*
+**Son yenilənmə:** 2026-11-27 19:07 | **Sessiya:** `SESS-2026-11-27-02` | **Məsul:** `AGT-000` | **Sahib:** Məhəmməd Zeynalov (`USR-001`)  
+*(Tam tarixçə: [SESSIYA-SONU-HESABATI-2026-11-27-gunduz.md](file:///run/media/mehemmed/0C18D7CA18D7B146/linux/Ders/it-layihələri/idarə-etmə/arxiv/sessiyalar/SESSIYA-SONU-HESABATI-2026-11-27-gunduz.md) · Sürətli yol xəritəsi: [SƏNƏD-İNDEKSİ.md](file:///run/media/mehemmed/0C18D7CA18D7B146/linux/Ders/it-layihələri/idarə-etmə/SƏNƏD-İNDEKSİ.md))*
 
 ---
 
-## 1. Təsdiqlənmiş Qərarlar
+## 1. Təsdiqlənmiş Qərarlar (Son Vəziyyət)
 
 | ID | Qərar | Tarix |
 |---|---|---|
-| `Q-001..004` | Səadət xanım (`BRD-001`) və CTO Əlyağa (`BRD-002`) aktivləşdirildi; ilkin sessiya tamamlandı | 2026-11-25 |
-| `Q-005..006` | İlkin İştirakçı Reyestri; Təhlükəsizlik Rəhbərinin veto rolu; QA-nın Testing liderinə verilməsi | 2026-11-26 |
-| `Q-007` | CTO Dalğa 1–3 ardıcıllığı: D1 (`Doc+AI+HW/Net`), D2 (`Back+Front`), D3 (`Sec+QA`) | 2026-11-26 |
-| `Q-008` | `Q-T1` (5 səhifəlik ADR icmalı), `Q-T2` (hibrid veto), `Q-T4` (`PM` hazır), `Q-T3/T5/T6` təxirə salındı | 2026-11-26 |
-| `Q-009` | Token optimizasiyası + PM Faiq (`BRD-003`) və 5 yeni rolun (`BRD-004`, `TM-DOC-001`, `TM-AI-001`, `TM-HWNET-001`, `TMP-MKT-001`) aktivləşdirilməsi və Dalğa 1 startı | 2026-11-27 |
-| `Q-010` | Hüseyn tərəfindən ADR-002 və ADR-003 "Şərtlə Təsdiq" edildi (Fail-Safe v1 pre-execution guardrails tələbi); PM Faiq P-12/P-13-ü Master Plana daxil etdi | 2026-11-27 |
-| `Q-011` | Layihə Sahibi (`USR-001`) Strateji Direktivi: Dalğa 2 (Backend və Frontend) startı dayandırıldı və donduruldu; Dalğa 1 (Araşdırma, Arxitektura, Sənədləşmə təməlləri: Mulan, Yasir, Emilya, CTO, Hüseyn) tam bağlanır; Səadət xanım Tam Büdcə Profilini təqdim etdi (`TSK-021`) | 2026-11-27 |
-| `Q-012` | Avadanlıqlı büdcə ssenarisi ($499.52) təsdiqləndi; Dalğa 2 (`TM-BE-001`, `TM-FE-001`) işə salındı; İdarə Heyəti kod yazmır, yalnız işçi heyəti kod yazır; `si-home/` monorepo və `contracts/il-2-device.json` quruldu | 2026-11-27 |
+| `Q-001..009` | İdarə heyəti (`BRD-001..004`), Dalğa 1 (`TM-DOC/AI/HWNET-001`) + Kommersiya (`TMP-MKT-001`) aktivləşdirildi; token optimizasiyası aparıldı | 2026-11-25..27 |
+| `Q-010` | Hüseyn ADR-002/003-ü "Şərtlə Təsdiq" etdi; PM Faiq P-12/P-13-ü Master Plana əlavə etdi | 2026-11-27 |
+| `Q-011..012` | Avadanlıqlı büdcə (**$499.52** icra / **$406.80/ay** prod) təsdiqləndi; **Dalğa 2** (`TM-BE-001`, `TM-FE-001`) işə salındı; **İdarə Heyəti kod yazmır, yalnız işçi heyəti yazır**; `si-home/` monorepo quruldu | 2026-11-27 |
 
 ---
 
-## 2. Aktiv İştirakçılar (Cəmi: 10 — tam siyahı: [İŞTİRAKÇI-REYESTRİ.md](file:///run/media/mehemmed/0C18D7CA18D7B146/linux/Ders/it-layihələri/idarə-etmə/İŞTİRAKÇI-REYESTRİ.md))
+## 2. Aktiv İştirakçılar (Cəmi: 12 — [İŞTİRAKÇI-REYESTRİ.md](file:///run/media/mehemmed/0C18D7CA18D7B146/linux/Ders/it-layihələri/idarə-etmə/İŞTİRAKÇI-REYESTRİ.md))
 
 - **Rəhbərlik:** `USR-001` Məhəmməd Zeynalov, `AGT-000` Mərkəzi Agent.
-- **İdarə Heyəti:** `BRD-001` Səadət xanım (Gemini Hydrogen), `BRD-002` CTO Əlyağa (DeepSeek DeepThink), `BRD-003` PM Faiq (Claude Sonnet 5.5), `BRD-004` Təhlükəsizlik Hüseyn (Gemini Neon).
-- **Dalğa 1 + Kommersiya:** `TM-DOC-001` Mulan (ChatGPT), `TM-AI-001` Emilya (Gemini Hydrogen), `TM-HWNET-001` Yasir (DeepSeek), `TMP-MKT-001` Fəridə (ChatGPT + Search).
+- **İdarə Heyəti (Kod yazmırlar):** `BRD-001` Səadət (Gemini), `BRD-002` CTO Əlyağa (DeepSeek), `BRD-003` PM Faiq (Claude Sonnet 5.5 — *limit azdır!*), `BRD-004` Hüseyn (Gemini).
+- **Dalğa 1 + Kommersiya:** `TM-DOC-001` Mulan (ChatGPT), `TM-AI-001` Emilya (Gemini), `TM-HWNET-001` Yasir (DeepSeek), `TMP-MKT-001` Fəridə (ChatGPT+Search).
+- **Dalğa 2 (Kod yazan işçi heyəti):** `TM-BE-001` Backend Lead (DeepSeek), `TM-FE-001` Frontend Lead (ChatGPT).
 
 ---
 
-## 3. Bu Gündüz Sessiyasında Tamamlanan İşlər (`SESS-2026-11-27-02`)
+## 3. Hazır Artefaktlar və Kod Bazası
 
-- **Chromium CDP (Port 9222) Tam Əlaqələndirildi:** Bütün 4 AI platformasında canlı avtomatlaşdırma təmin edildi.
-- **Təhlükəsizlik Auditi Alındı (`TSK-018`):** Hüseyn ADR-002 və ADR-003-ü "Şərtlə təsdiq" etdi (pre-execution guardrails tələbi).
-- **D1 Master Skeleti Tamamlandı (`TSK-019`):** Mulan 30 KB-lıq `DOC-001 v0.2` tam skeletini və ADR inteqrasiyasını təhvil verdi.
-- **Hardware↔Networking Müqaviləsi və Latency Büdcəsi Alındı (`TSK-020`):** Yasir Capability-based DAL v0.1 JSON/RPC müqaviləsini, A/B/C şəbəkə seqmentasiyasını və sub-100ms gecikmə (worst-case 70ms + 30ms margin) büdcəsini təhvil verdi.
-- **Dalğa 2 Donduruldu və Dalğa 1 Fokusu Quruldu (`TSK-022`):** PM Faiq Sahibin qərarı ilə Dalğa 2-ni dondurdu, Dalğa 1-in bağlanması üçün B1..B5 blokerlərini və risk matrisini rəsmiləşdirdi.
-- **Tam Büdcə Profili Təqdim Edildi (`TSK-021`):** Səadət xanım AI API tokenləri, Edge/Cloud infrastrukturu, istehsalat və ehtiyat xərclərini əhatə edən tam büdcə profilini təhvil verdi.
+- **Sənədlər (`idarə-etmə/sənədlər/`):** `DOC-001 v0.2` (30KB), `FIN-BUD-001` (Büdcə), `IL-2 v0.1` (JSON-RPC + VLAN + <100ms latency), `SEC-AUD-001` (Audit).
+- **Kod Bazası (`si-home/`):**
+  - `contracts/il-2-device.json` (Mənbə həqiqəti)
+  - `backend/app/` (9 Python/FastAPI faylı: `rpc/`, `core/security.py`, `core/middleware/latency.py`, `main.py` + `memory_isolation.py`/`fail_safe.py` stubları)
+  - `frontend/src/` (5 React/TS faylı: `DashboardPage.tsx`, `ContextMemoryPage.tsx`, `ApprovalFlow.tsx`, `LatencyBadge.tsx`, `FailSafeBannerStub.tsx`)
 
 ---
 
-## 4. Növbəti Addımlar və Sahibdən (`USR-001`) Gözlənilən Qərarlar
+## 4. Sıradakı Addımlar (Növbəti Sessiya)
 
-1. **Dalğa 2 Başlanğıc Təsdiqi (15:00):** Yasirin latency büdcəsi gəldikdən sonra Backend (`TM-BE-001`) və Frontend (`TM-FE-001`) işə salınsınmı?
-2. **Hüseynin Veto Qapısı Aydınlaşdırması:** PM Faiqin sualı: Veto yalnız merge-i bloklayır, yoxsa işə başlamağı? (Təklif: İşə başlama sərbəstdir, yekun təhvil və arxitektura təsdiqi Təhlükəsizlik veto hüququna tabedir).
-3. **Fəridənin SDK Təklifi:** SDK monetizasiyası Backend API-yə təsir edəcəkmi? (Dondurulması tövsiyə olunur).
+1. **S1 Kontrakt Donması & Lokal Testlər:** `backend-frontend.yaml` (OpenAPI) yaradılması, `FE-2` mock qatının bağlanması, `backend` Python və `frontend` Vite/TS əsas konfiqurasiya fayllarının (`pyproject.toml`, `package.json`) yazılıb lokal test edilməsi.
+2. **B3 / B5 Bağlanması:** Emilya ↔ Hüseyn guardrails detalları + Yasirin `IL-2`-yə CTO-nun 2 sənəd əlavəsini (adapter gecikməsi, 500ms watchdog) yazması → sonra `BE-4/5` və `FE-4` stublarının açılması.
+3. **S2 Plan–Kod Sinxronizasiyası & Dalğa 3 (QA):** PM Faiq və CTO ilə kod–plan uyğunluğu yoxlaması; `TM-QA-001` (Testing/QA) rolunun aktivləşdirilməsi hazırlığı.
+4. **Açıq Qərarlar:** `P-13` (SDK endpointləri bu sprintdə çıxarılıbmı / dondurulurmu?) və Hüquqi Danışman vakansiyası.
