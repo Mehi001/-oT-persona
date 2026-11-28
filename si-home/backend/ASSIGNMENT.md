@@ -1,49 +1,53 @@
-# 🔧 Backend Tapşırıq Faylı — TM-BE-001
+# 🔧 Backend Tapşırıq Faylı — TM-BE-001 (Rəşad)
 
-**Repo:** `https://github.com/Mehi001/-oT-persona`  
+**Repo:** `https://github.com/Mehi001/-oT-persona` (budaq: `main`, commit: `ab77fae`)  
 **Sənin sahən:** `si-home/backend/`  
 **Stek:** Python 3.14 · FastAPI · Pydantic v2 · pytest  
-**Kontraktlar:** [`contracts/il-2-device.json`](../contracts/il-2-device.json) və [`contracts/backend-frontend.yaml`](../contracts/backend-frontend.yaml)
+**Əsas təlimat mənbələri:** 
+* CTO Əlyağanın S2 rəyi: `idarə-etmə/idarə heyəti/CTO/cavablar/TSK-032-cto-s2-sinxronizasiya-qebulu.md`
+* IL-2 cihaz müqaviləsi: `si-home/contracts/il-2-device.json`
+* Şəxsiyyət sənədin: `idarə-etmə/idarə heyəti/Backend Komanda Rəhbəri/şəxsiyət.md`
 
 ---
 
-## Cari Vəziyyət (oxu, dəyişmə)
+## 📌 Sıradakı Tapşırıqların (S2 Təsdiqi Üçün İcra Planı)
 
-| Modul | Fayl | Status | Təsvir |
-|---|---|---|---|
-| **BE-1** (JSON-RPC) | `app/rpc/errors.py`, `app/rpc/schemas.py`, `app/rpc/methods.py` | ✅ Hazır | IL-2-yə izlənən xəta kodları, sxemlər, dispatch |
-| **BE-2** (VLAN) | `app/core/security.py` | ✅ Hazır | Default-Deny, VLAN 10/20/30 sərhədləri |
-| **BE-3** (Latency) | `app/core/middleware/latency.py` | ✅ Hazır | <100ms büdcə ölçümü, `X-Latency-Ms` header, FailSafe inteqrasiyası |
-| **BE-4** (Yaddaş izolyasiyası) | `app/core/memory_isolation.py` | ✅ Real məntiq | `ContextLeakageFilter`, `MemoryIsolationManager` |
-| **BE-5** (Fail-Safe) | `app/core/fail_safe.py` | ✅ Real məntiq | 500ms watchdog, degradasiya, safe_mode, bərpa |
-| **REST API** | `app/main.py` | ✅ Hazır | Dashboard, Context, Approvals, Fail-Safe endpointləri |
-| **Testlər** | `tests/test_api.py` | ✅ 8/8 keçir | VLAN, latency, fail-safe, leakage filter testləri |
+> **Qeyd:** Hansı sıra ilə, addım-addım (hər tapşırığı ayrı) və ya bütöv şəkildə icra edəcəyini sən seçirsən.
 
----
+### 1. Xəta Kodlarının IL-2 ilə Sinxronlaşdırılması
+* **Fayl:** `app/rpc/errors.py`
+* **Mənbə:** `contracts/il-2-device.json`
+* **Tələb:** Xəta kodlarını IL-2 rəsmi standartına tam uyğunlaşdır:
+  * `-32001`: `CAPABILITY_UNSUPPORTED`
+  * `-32002`: `AUTH_FAILED`
+  * `-32003`: `TIMEOUT`
+  * `-32004`: `DEGRADED_MODE_UNAUTHORIZED`
+  * `-32005`: `PHYSICAL_DEVICE_FAILURE`
 
-## Sıradakı Tapşırıqların (oxu, bunu işlə)
+### 2. `/api/` üçün Sərt Default-Deny Bərpası
+* **Fayl:** `app/core/security.py`
+* **Mənbə:** CTO TSK-032 bənd 1.2.B
+* **Tələb:** Yalnız `/rpc` deyil, `/api/` sorğularında da `X-VLAN-ID` başlığı mütləq tələb edilsin, başlıqsız sorğular 403 (`AUTH_FAILED`) ilə rədd edilsin.
 
-### BE-6: Sinif B Guardrails (Pre-Execution Gate)
-**Mənbə:** Hüseyn TSK-018 + CTO TSK-023 — ADR-002 tələbi  
-**Fayl:** `app/core/guardrails.py` (yeni fayl yarat)  
-**Tələblər:**
-- Sinif B əməliyyatlarının fiziki limitləri (temperatur 15–30°C, işıq 0–100%) siyasət əsaslı yoxlanmalıdır.
-- Limit aşıldıqda əməliyyat Sinif C-yə yüksəldilir (insan təsdiqi tələb olunur).
-- `dispatch()` funksiyasından (`rpc/methods.py`) çağırılmalıdır.
+### 3. BE-4 Yaddaş Auditi və Silinmə Tarixçəsi
+* **Fayl:** `app/core/memory_isolation.py`
+* **Mənbə:** ADR-003 / CTO TSK-032 bənd 1.2.C
+* **Tələb:** `MemoryIsolationManager.free()` metodu zamanı silinmə tarixçəsini və audit izini qeyd edən sistem qurulsun.
 
-### BE-7: IL-2-yə Adapter Gecikməsi Sənədləşdirməsi
-**Mənbə:** CTO TSK-023 şərti  
-**Fayl:** `../contracts/il-2-device.json` — `latency_budget` bölməsinə `adapter_overhead_ms` əlavə et.
+### 4. BE-6: Sinif B Guardrails (Pre-Execution Gate)
+* **Qovluq:** `app/guardrails/` (yeni modullar)
+* **Mənbə:** CTO TSK-032 bənd 3
+* **Tələb:**
+  * `limits.py`: `TEMPERATURE_MIN_C = 15.0`, `TEMPERATURE_MAX_C = 30.0`, `LIGHT_BRIGHTNESS_MIN = 0`, `LIGHT_BRIGHTNESS_MAX = 100`
+  * `exceptions.py`: `GuardrailViolation` xəta sinfi
+  * `policy_engine.py`: `PreExecutionGate.validate_command(capability, args)` məntiqi — limit pozulduqda `GuardrailViolation` qaldırsın və bloklasın.
 
-### BE-8: Watchdog Gateway Nasazlıq Ssenarisi
-**Mənbə:** CTO TSK-023 şərti  
-**Tələb:** 500ms watchdog müddəti latency büdcəsindən 5x böyükdür — bu fərqi sənədləşdir (normal gecikmə vs gateway nasazlığı).
+### 5. Vahid Testlər
+* **Fayl:** `tests/test_api.py`
+* **Tələb:** Mövcud 8 testin işləkliyini qorumaqla, yuxarıdakı yeni funksionallıqları əhatə edən vahid testlər əlavə et.
 
 ---
 
 ## Qaydalar
-
-1. `contracts/backend-frontend.yaml` OpenAPI kontraktını CTO təsdiqi olmadan **dəyişmə**.
-2. Mövcud `tests/test_api.py` testlərini **pozma** — yeni testlər əlavə et.
-3. Kod çıxışını **tam fayl yolu ilə** göstər. `AGT-000` commit edəcək.
-4. `İdarə Heyəti sahəsinə müdaxilə etmə` — sənin sahən yalnız `si-home/backend/`.
+1. Kod çıxışını tam fayl yolu ilə (`# filename: ...` və ya dəqiq fayl adı ilə) göstər.
+2. Cavabını rəsmi hesabat şəklində təqdim et ki, `idarə heyəti/Backend Komanda Rəhbəri/cavablar/` qovluğuna qeyd olunsun.
