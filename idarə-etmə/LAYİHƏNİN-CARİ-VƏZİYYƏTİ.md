@@ -12,10 +12,12 @@
 | `Q-001..009` | İdarə heyəti (`BRD-001..004`), Dalğa 1 (`TM-DOC/AI/HWNET-001`) + Kommersiya (`TMP-MKT-001`) aktivləşdirildi; token optimizasiyası aparıldı | 2026-11-25..27 |
 | `Q-010` | Hüseyn ADR-002/003-ü "Şərtlə Təsdiq" etdi; PM Faiq P-12/P-13-ü Master Plana əlavə etdi | 2026-11-27 |
 | `Q-011..012` | Avadanlıqlı büdcə (**$499.52** icra / **$406.80/ay** prod) təsdiqləndi; **Dalğa 2** (`TM-BE-001`, `TM-FE-001`) işə salındı; **İdarə Heyəti kod yazmır, yalnız işçi heyəti yazır**; `si-home/` monorepo quruldu | 2026-11-27 |
+| `Q-013` | **S2 Qapısı Rəsmi Bağlandı:** Rəşad BE-6 Guardrails və 19/19 testləri, Murad FE-5..7 və Default-Deny apiFetch-i təhvil verdi; Səadət xanım TSK-027 büdcə/reyestrini tamamladı; CTO Əlyağa TSK-035 ilə S2-ni təsdiqlədi və S3 İnteqrasiya mərhələsini açdı | 2026-11-28 |
 
 ---
 
 ## 2. Aktiv İştirakçılar (Cəmi: 12 — [İŞTİRAKÇI-REYESTRİ.md](file:///run/media/mehemmed/0C18D7CA18D7B146/linux/Ders/it-layihələri/idarə-etmə/İŞTİRAKÇI-REYESTRİ.md))
+
 
 - **Rəhbərlik:** `USR-001` Məhəmməd Zeynalov, `AGT-000` Mərkəzi Agent.
 - **İdarə Heyəti (Kod yazmırlar):** `BRD-001` Səadət (Gemini), `BRD-002` CTO Əlyağa (DeepSeek), `BRD-003` PM Faiq (Claude Sonnet 5.5 — *limit azdır!*), `BRD-004` Hüseyn (Gemini).
@@ -26,15 +28,16 @@
 
 ## 3. Hazır Artefaktlar və Kod Bazası
 
-- **Sənədlər (`idarə-etmə/sənədlər/`):** `DOC-001 v0.2` (30KB), `FIN-BUD-001` (Büdcə), `IL-2 v0.1` (JSON-RPC + VLAN + <100ms latency), `SEC-AUD-001` (Audit).
+- **Sənədlər (`idarə-etmə/sənədlər/`):** `DOC-001 v0.2` (30KB), `FIN-BUD-001` (S2 yenilənmiş büdcə və Claude Sonnet qənaət protokolu), `IL-2 v0.1` (JSON-RPC + VLAN + <100ms latency), `SEC-AUD-001` (Audit).
 - **Kod Bazası (`si-home/`):**
   - `contracts/il-2-device.json` və `contracts/backend-frontend.yaml` (Mənbə həqiqəti və OpenAPI 3.1)
-  - `backend/app/` (FastAPI tam xidmət: `rpc/`, `core/security.py`, `core/middleware/latency.py`, `core/fail_safe.py`, `core/memory_isolation.py`, `main.py`, 8 keçən `pytest` testi)
-  - `frontend/src/` (React/TS tam işlək prototip: `DashboardPage.tsx`, `ContextMemoryPage.tsx`, `ApprovalFlow.tsx`, `LatencyBadge.tsx`, `FailSafeBanner.tsx`, `App.tsx`, Vite və TS konfiqurasiyası)
+  - `backend/app/` (FastAPI xidmət: `rpc/`, `core/security.py`, `core/middleware/latency.py`, `core/fail_safe.py`, `core/memory_isolation.py`, `guardrails/`, `main.py`, 19 keçən `pytest` testi)
+  - `frontend/src/` (React/TS tam prototip: `DashboardPage.tsx`, `ContextMemoryPage.tsx`, `ApprovalFlow.tsx`, `LatencyBadge.tsx`, `FailSafeBanner.tsx`, `shared/api/client.ts` Default-Deny apiFetch, Tailwind layout)
 
 ---
 
-## 4. Sıradakı Addımlar (S2 və Dalğa 3 QA)
+## 4. Sıradakı Addımlar (S3 İnteqrasiya və Dalğa 3 QA)
 
-1. **İdarə Heyəti Sinxronizasiyası (`S2`):** PM Faiq və CTO Əlyağa ilə kod–plan uyğunluğu təsdiqi və hüquqi/təhlükəsizlik rəyinin yekunlaşdırılması.
-2. **Dalğa 3 Aktivləşdirilməsi:** `TM-QA-001` test və keyfiyyət komandasının işə cəlb edilməsi.
+1. **S3 İnteqrasiyası:** Backend REST/RPC və Frontend `apiFetch` əlaqəsinin tam inteqrasiyası və E2E yoxlanışı.
+2. **Dalğa 3 Aktivləşdirilməsi:** `TM-QA-001` (Fəridə) test və keyfiyyət auditi, S3 sınaq strategiyasının təsdiqi.
+
