@@ -73,4 +73,4 @@
 2. **Kod çıxışını** tam fayl yolu ilə göstər (məsələn: `si-home/backend/app/core/guardrails.py`).
 3. **Sən push edə bilməzsən.** Kodunu/sənədini cavab kimi yaz, `AGT-000` onu commit edib push edəcək.
 4. **Kontrakta sadiq qal.** `si-home/contracts/backend-frontend.yaml` (OpenAPI) və `si-home/contracts/il-2-device.json` (cihaz müqaviləsi) müqəddəsdir — dəyişmək üçün CTO təsdiqi lazımdır.
-5. **Testləri poz-ma.** `pytest` ilə 27 test var (27/27 PASSED — S3 mənfi test ssenariləri daxil olmaqla 100% keçir) — hər yeni kod keçən testləri pozmamalıdır.
+5. **Testləri poz-ma.** `pytest` ilə 29 test var (29/29 PASSED — S3 mənfi ssenariləri və saxta token mühafizəsi daxil olmaqla 100% keçir) — hər yeni kod keçən testləri pozmamalıdır.

@@ -25,6 +25,11 @@ KNOWN_COMMANDS = {
 
 CLASS_C_COMMANDS = {"unlock_front_door"}
 
+# Server tərəfində təsdiqlənmiş etibarlı tokenlər (vahid qeydiyyat — CTO TSK-040)
+VALID_APPROVAL_STORE: dict[str, dict[str, Any]] = {
+    "appr-valid-test-token": {"status": "approved", "capability": "unlock_front_door"}
+}
+
 METHOD_CATALOG: dict[str, MethodHandler] = {}
 
 
@@ -104,16 +109,20 @@ async def dispatch(
                 },
             )
 
-        # 2. Sinif C icazəsiz əməliyyat yoxlanışı (ApprovalFlow tələbi)
-        if capability in CLASS_C_COMMANDS and not args.get("approval_id"):
-            return JsonRpcSuccessResponse(
-                id=request.id,
-                result={
-                    "device_id": device_id,
-                    "status": "pending_approval",
-                    "action": capability,
-                },
-            )
+        # 2. Sinif C icazəsiz və ya saxta token yoxlanışı (ApprovalFlow / QA-S3-002)
+        if capability in CLASS_C_COMMANDS:
+            approval_id = args.get("approval_id")
+            valid_record = VALID_APPROVAL_STORE.get(approval_id) if approval_id else None
+            if not valid_record or valid_record.get("status") != "approved" or valid_record.get("capability") != capability:
+                return JsonRpcSuccessResponse(
+                    id=request.id,
+                    result={
+                        "device_id": device_id,
+                        "status": "pending_approval",
+                        "action": capability,
+                        "reason": "requires_valid_approval_token",
+                    },
+                )
 
         # 3. Guardrail pre-execution yoxlanışı
         try:

@@ -143,3 +143,41 @@ def test_memory_delete_isolation():
     assert log[0]["action"] == "free"
     assert log[0]["context_id"] == "ctx_del_1"
     assert log[0]["record_id"] == "rec_1"
+
+
+def test_fake_approval_rejected():
+    """Saxta approval ID (fake-123) göndərildikdə əməliyyat bloklanmalı və pending qalmalıdır (QA-S3-002 / TSK-040)."""
+    payload = {
+        "jsonrpc": "2.0",
+        "method": "device.command.execute",
+        "params": {
+            "device_id": "dev-01",
+            "command": "unlock_front_door",
+            "args": {"approval_id": "fake-unauthorized-token-123"},
+        },
+        "id": "neg-fake-appr",
+    }
+    response = client.post("/rpc", json=payload, headers=RPC_HEADERS)
+    body = response.json()
+    assert "result" in body
+    assert body["result"]["status"] == "pending_approval"
+    assert body["result"]["reason"] == "requires_valid_approval_token"
+
+
+def test_valid_approval_accepted():
+    """Server-side təsdiqlənmiş etibarlı tokenlə Sinif C əmri icraya qəbul edilməlidir."""
+    payload = {
+        "jsonrpc": "2.0",
+        "method": "device.command.execute",
+        "params": {
+            "device_id": "dev-01",
+            "command": "unlock_front_door",
+            "args": {"approval_id": "appr-valid-test-token"},
+        },
+        "id": "pos-valid-appr",
+    }
+    response = client.post("/rpc", json=payload, headers=RPC_HEADERS)
+    body = response.json()
+    assert "result" in body
+    assert body["result"]["status"] == "queued"
+
