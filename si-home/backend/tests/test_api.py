@@ -5,6 +5,8 @@ from app.core.memory_isolation import ContextLeakageFilter, memory_isolation_man
 
 client = TestClient(app)
 
+API_HEADERS = {"X-VLAN-ID": "20"}
+
 
 def test_health_check():
     """Health check VLAN yoxlanışından azaddır və 200 qaytarır."""
@@ -16,7 +18,7 @@ def test_health_check():
 
 def test_dashboard_status():
     """FE-1 Dashboard statusu düzgün qaytarılır."""
-    response = client.get("/api/dashboard/status")
+    response = client.get("/api/dashboard/status", headers=API_HEADERS)
     assert response.status_code == 200
     data = response.json()
     assert data["system"] in ["online", "degraded", "safe_mode"]
@@ -27,7 +29,7 @@ def test_dashboard_status():
 
 def test_context_memories():
     """FE-3 Fərdi yaddaş qeydləri siyahısı qaytarılır."""
-    response = client.get("/api/context/memories")
+    response = client.get("/api/context/memories", headers=API_HEADERS)
     assert response.status_code == 200
     memories = response.json()
     assert isinstance(memories, list)
@@ -37,7 +39,7 @@ def test_context_memories():
 
 def test_approvals_and_decision():
     """Sinif C təsdiq sorğusu və qərar qəbulu mexanizmi yoxlanılır."""
-    resp = client.get("/api/approvals")
+    resp = client.get("/api/approvals", headers=API_HEADERS)
     assert resp.status_code == 200
     approvals = resp.json()
     assert len(approvals) >= 1
@@ -46,6 +48,7 @@ def test_approvals_and_decision():
     dec_resp = client.post(
         f"/api/approvals/{target_id}/decision",
         json={"decision": "approved"},
+        headers=API_HEADERS,
     )
     assert dec_resp.status_code == 200
     result = dec_resp.json()
@@ -89,21 +92,22 @@ def test_fail_safe_controller_and_endpoints():
     trig_resp = client.post(
         "/api/failsafe/trigger",
         params={"reason": "Test kritik hadisə"},
+        headers=API_HEADERS,
     )
     assert trig_resp.status_code == 200
     assert trig_resp.json()["status"] == "safe_mode"
 
     # Dashboard-da statusun safe_mode olmasını yoxla
-    status_resp = client.get("/api/dashboard/status")
+    status_resp = client.get("/api/dashboard/status", headers=API_HEADERS)
     assert status_resp.json()["system"] == "safe_mode"
 
     # Sistemi bərpa et
-    rec_resp = client.post("/api/failsafe/recover")
+    rec_resp = client.post("/api/failsafe/recover", headers=API_HEADERS)
     assert rec_resp.status_code == 200
     assert rec_resp.json()["status"] == "normal"
 
     # Yenidən dashboard statusunu yoxla
-    status_resp_after = client.get("/api/dashboard/status")
+    status_resp_after = client.get("/api/dashboard/status", headers=API_HEADERS)
     assert status_resp_after.json()["system"] == "online"
 
 
@@ -119,3 +123,12 @@ def test_memory_isolation_and_leakage_filter():
     memory_isolation_manager.allocate("USR-001", "key-a", {"val": "A"})
     memory_isolation_manager.allocate("USR-002", "key-b", {"val": "B"})
     assert memory_isolation_manager.verify_isolation("USR-001", "USR-002") is True
+
+
+def test_api_default_deny_without_vlan():
+    response = client.get("/api/dashboard/status")
+    assert response.status_code == 403
+    body = response.json()
+    assert "error" in body
+    assert body["error"]["code"] == -32005
+

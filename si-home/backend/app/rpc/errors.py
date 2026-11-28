@@ -1,8 +1,7 @@
-"""JSON-RPC 2.0 xəta kodları (BE-1 / DOC-001).
-Mənbə həqiqəti: si-home/contracts/il-2-device.json
-"""
+# si-home/backend/app/rpc/errors.py
+"""JSON-RPC 2.0 xəta kodları (BE-1 / DOC-001). Mənbə həqiqəti: si-home/contracts/il-2-device.json"""
 from enum import IntEnum
-
+from typing import Any
 
 class JsonRpcErrorCode(IntEnum):
     # Standart JSON-RPC 2.0 xəta kodları
@@ -13,18 +12,26 @@ class JsonRpcErrorCode(IntEnum):
     INTERNAL_ERROR = -32603
 
     # SI-HOME device domain xəta kodları (BE-1 / IL-2)
-    DEVICE_NOT_FOUND = -32001
-    COMMAND_EXECUTION_FAILED = -32002
-    TELEMETRY_STREAM_ERROR = -32003
-    STATE_RETRIEVAL_ERROR = -32004
-    VLAN_ACCESS_DENIED = -32005
+    CAPABILITY_UNSUPPORTED = -32001
+    AUTH_FAILED = -32002
+    TIMEOUT = -32003
+    DEGRADED_MODE_UNAUTHORIZED = -32004
+    PHYSICAL_DEVICE_FAILURE = -32005
 
 
 class JsonRpcError(Exception):
-    """JSON-RPC xətası üçün əsas sinif."""
-
-    def __init__(self, code: int, message: str, data: dict | None = None):
-        self.code = code
+    def __init__(self, code, message, data=None):
+        self.code = int(code)
         self.message = message
-        self.data = data or {}
+        self.data = data
         super().__init__(message)
+
+    def to_dict(self):
+        payload = {"code": self.code, "message": self.message}
+        if self.data is not None:
+            payload["data"] = self.data
+        return payload
+
+    def __repr__(self):
+        return f"JsonRpcError(code={self.code}, message={self.message!r})"
+

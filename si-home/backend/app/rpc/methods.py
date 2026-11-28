@@ -2,6 +2,7 @@
 from typing import Any, Awaitable, Callable
 
 from .errors import JsonRpcError, JsonRpcErrorCode
+from ..guardrails import GuardrailViolation, PreExecutionGate
 from .schemas import (
     DeviceCommandExecuteParams,
     DeviceStateGetParams,
@@ -75,6 +76,26 @@ async def dispatch(
                 "message": f"Method not found: {request.method}",
             },
         )
+
+    # BE-6: Sinif B Guardrails (yalnız device.command.execute üçün)
+    if request.method == "device.command.execute":
+        capability = request.params.get("command")
+        args = request.params.get("args", {})
+        try:
+            PreExecutionGate.validate_command(capability, args)
+        except GuardrailViolation as exc:
+            # Əməliyyat Sinif C-yə yüksəldilir (insan təsdiqi tələb olunur)
+            return JsonRpcSuccessResponse(
+                id=request.id,
+                result={
+                    "status": "escalated_to_class_c",
+                    "reason": "guardrail_violation",
+                    "capability": capability,
+                    "args": args,
+                    "detail": str(exc),
+                },
+            )
+
     try:
         result = await handler(request.params)
         return JsonRpcSuccessResponse(id=request.id, result=result)

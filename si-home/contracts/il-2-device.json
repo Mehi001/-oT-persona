@@ -5,6 +5,7 @@
     "target_e2e_ms": 100,
     "worst_case_ms": 70,
     "margin_ms": 30,
+    "adapter_overhead_ms": 5,
     "offline_max_ms": 120,
     "watchdog_timeout_ms": 500
   },
