@@ -68,5 +68,43 @@ Yekun Maliyyə Xülasəsi (Təsdiq Üçün)
 
 Tam İstehsalat (Production) Aylıq Büdcəsi (20% ehtiyatla): $406.80 / ay
 
-İkinci dalğa komandası (Backend və Frontend) üçün model paylanmasını və dəqiq token limitlərini hazırlayım?
-Evet
+---
+
+## 5. Dalğa 2 (S2) Kvota, Qənaət Rejimi və Büdcə Yenilənməsi (TSK-027)
+
+*Tarix: 28 Noyabr 2026 | Tərtib edən: Səadət xanım (`BRD-001`)*
+
+### 5.1. Model Üzrə S2 Kvota və Qənaət Rejimi Matrisi
+
+| Model | Təyinatlı Rollar | S2 Rejimi | Gündəlik Sorğu Limiti (RPM / RPD) | Maksimum Token Büdcəsi (S2 Cəmi) | Təxmini S2 Xərci (USD) | Fallback Qaydası |
+|---|---|---|---|---|---|---|
+| **Claude Sonnet** | Yalnız `BRD-003` (Faiq) | Sərt Qənaət | 3 RPM / 25 RPD | 150K Input / 50K Output | $1.20 | Kvotanın 80%-də (20 sorğu) və ya 429 xətasında dərhal Gemini 2.5 Pro-ya keçir. |
+| **Claude Haiku 4.5** | `TM-FE-001` (Murad), `BRD-004` | Standart İcra | 30 RPM / 600 RPD | 2.5M Input / 800K Output | $6.00 | Prompt Caching aktivdir (sistem promptu 90% endirimlə); limit aşımında DeepSeek V3.2. |
+| **DeepSeek V3.2 / R1** | `TM-BE-001` (Rəşad), `BRD-002`, `TM-HWNET-001` | Yüksək Həcm | 60 RPM / Limitsiz | 8.0M Input / 3.0M Output | $7.80 | Əsas yükdaşıyıcı model; API gecikməsi 15 san-dən çox olarsa Gemini 2.5 Flash. |
+| **Gemini 2.5 Pro** | `BRD-001`, `TM-AI-001` + Fallback | Analitik / Ehtiyat | 15 RPM / 300 RPD | 2.0M Input / 600K Output | $8.50 | Sonnet-in əsas sığorta hovuzu; limit dolduqda Gemini 2.5 Flash. |
+| **Gemini 2.5 Flash** | `AGT-000`, `TM-DOC-001`, `TM-QA-001` | Sürətli Axın | 100 RPM / 1500 RPD | 6.0M Input / 1.5M Output | $2.10 | Orkestrasiya və sənəd yoxlaması; aşağı xərcli əsas kanal. |
+| **Ehtiyat API Buferi** | Bütün S2 Komandası | Təcili Rezerv | — | Gözlənilməz debug/retry üçün | $8.90 | Yalnız BRD-001 (Səadət) və ya USR-001 təsdiqi ilə açılır. |
+
+### 5.2. Claude Sonnet Sərt Qənaət Protokolu (Circuit Breaker)
+
+```yaml
+sonnet_austerity_policy:
+  allowed_roles: ["BRD-003"]
+  blocked_tasks: ["code_generation", "file_refactoring", "boilerplate"]
+  max_input_tokens_per_call: 12000
+  daily_call_cap: 25
+  warning_threshold: 0.80  # 20-ci sorğuda BRD-001-ə xəbərdarlıq
+  fallback_chain:
+    - primary: "gemini-2.5-pro"
+    - secondary: "deepseek-v3.2"
+  trigger_conditions: ["http_429", "daily_cap_reached", "latency_gt_20s"]
+```
+
+### 5.3. Ümumi İcra Büdcəsi Balansı (Yenilənmiş Xülasə)
+
+| Büdcə Maddəsi | Təsdiqlənmiş Limit (USD) | Dalğa 1 (D1) İstifadə | Dalğa 2 (S2) Ayrılan | Dalğa 3 (D3 — QA/Sec) Rezervi | Qalıq / Status |
+|---|---|---|---|---|---|
+| **API Token Büdcəsi (Əsas)** | $63.00 | $14.20 | $25.60 | $14.30 | $8.90 (S2 Ehtiyat Buferi) |
+| **İnfrastruktur (CAPEX + İcra OPEX)** | $353.27 | $336.00 (Avadanlıq) | $10.00 (VPS/Test) | $7.27 | Təsdiqlənmiş CAPEX daxil |
+| **20% Ümumi Risk Buferi** | $83.25 | $0.00 | $15.80 (Dondurulub) | $67.45 | Toxunulmaz rezerv |
+| **CƏMİ LAYİHƏ İCRA BÜDCƏSİ** | **$499.52** | **$350.20** | **$51.40** | **$89.02** | Tam nəzarət altındadır |
