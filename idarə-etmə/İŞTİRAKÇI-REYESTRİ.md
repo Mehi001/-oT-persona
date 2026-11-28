@@ -2,8 +2,8 @@
 
 **Hazırlayan:** Səadət xanım (`BRD-001` — Resursların İdarəsi Rəhbəri)  
 **Qeydiyyata alan:** Mərkəzi Agent (`AGT-000`)  
-**Yenilənmə:** 2026-11-28 (`TSK-027` / Dalğa 2 — S2 Aktiv)  
-**Status:** 12 aktiv iştirakçı (`Q-005`, `Q-009`, `Q-012`, `TSK-027`)
+**Yenilənmə:** 2026-11-28 (`TSK-027` / Dalğa 3 — Yeni İşçi Heyəti İnteqrasiyası)  
+**Status:** 14 aktiv iştirakçı (`Q-005`, `Q-009`, `Q-012`, `Q-014`, `TSK-DEV-001..002`)
 
 ---
 
@@ -21,3 +21,5 @@
 | `TM-BE-001` | Rəşad | Backend Team Lead | Dalğa 2 — Backend | DeepSeek V3.2 | Gemini 2.5 Flash | Aktiv (Əsas) | FastAPI, WebSockets, DB sxemləri, L2/L3 API-lər |
 | `TM-FE-001` | Murad | Frontend Team Lead | Dalğa 2 — Frontend | Claude Haiku 4.5 | DeepSeek V3.2 | Aktiv (Əsas) | React 18, TypeScript, Zustand, Tailwind, Class C UI |
 | `TM-QA-001` | Fəridə | Test və QA Rəhbəri | Dalğa 3 — Keyfiyyət | Gemini 2.5 Flash | DeepSeek V3.2 | Gözləmədə (D3) | S2 sonunda inteqrasiya test planını təhvil alır |
+| `DEV-BE-002` | Teymur | Backend Core Developer | Dalğa 3 — İşçi Heyəti | DeepSeek V3.2 | Gemini 2.5 Pro | Aktiv (Kod) | Sırf kod yazır; RPC dispatch, fail-closed qapısı və metodlar |
+| `DEV-SEC-001` | Kamran | Guardrail & Policy Developer | Dalğa 3 — İşçi Heyəti | Gemini 3.1 Pro | DeepSeek V3.2 | Aktiv (Kod) | Sırf kod yazır; PreExecutionGate siyasətləri və limit qorunması |

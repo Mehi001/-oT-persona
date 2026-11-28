@@ -21,6 +21,8 @@
 | `TM-FE-001` | Frontend Lead | React/TS kod yazır | [`si-home/frontend/ASSIGNMENT.md`](si-home/frontend/ASSIGNMENT.md) | `si-home/frontend/` |
 | `TM-DOC-001` | Mulan (Documentation) | Master sənəd skeleti | [`CONTRIBUTING.md`](CONTRIBUTING.md) → [idarə-etmə/sənədlər/](idarə-etmə/sənədlər/) | Sənəd yazır |
 | `TM-AI-001` | Emilya (AI Research) | AI/ML spesifikasiyası | [`CONTRIBUTING.md`](CONTRIBUTING.md) → [idarə-etmə/sənədlər/](idarə-etmə/sənədlər/) | Spesifikasiya verir |
+| `DEV-BE-002` | Teymur (Backend Core) | FastAPI/RPC dispatch və fail-closed kodları | [`CONTRIBUTING.md`](CONTRIBUTING.md) → [idarə-etmə/işçi heyəti/DEV-BE-002-Teymur/](idarə-etmə/işçi%20heyəti/DEV-BE-002-Teymur/) | `si-home/backend/app/rpc/methods.py` |
+| `DEV-SEC-001` | Kamran (Guardrails/Policy) | PreExecutionGate və fiziki limit kodları | [`CONTRIBUTING.md`](CONTRIBUTING.md) → [idarə-etmə/işçi heyəti/DEV-SEC-001-Kamran/](idarə-etmə/işçi%20heyəti/DEV-SEC-001-Kamran/) | `si-home/backend/app/guardrails/policy_engine.py` |
 | `TM-HWNET-001` | Yasir (HW & Network) | Avadanlıq/şəbəkə müqaviləsi | [`CONTRIBUTING.md`](CONTRIBUTING.md) → [si-home/contracts/](si-home/contracts/) | IL-2 kontraktı |
 | `TMP-MKT-001` | Fəridə (Kommersiya) | Bazar araşdırması | [`CONTRIBUTING.md`](CONTRIBUTING.md) | Araşdırma sənədi |
 | `TM-QA-001` | Fəridə (Test və Keyfiyyət) | Müstəqil test auditi, S3 sınaqları | [`CONTRIBUTING.md`](CONTRIBUTING.md) → [idarə-etmə/idarə heyəti/Test və Keyfiyyət Rəhbəri/](idarə-etmə/idarə%20heyəti/Test%20və%20Keyfiyyət%20Rəhbəri/) | Test strategiyası, QA hesabatı |
@@ -71,4 +73,4 @@
 2. **Kod çıxışını** tam fayl yolu ilə göstər (məsələn: `si-home/backend/app/core/guardrails.py`).
 3. **Sən push edə bilməzsən.** Kodunu/sənədini cavab kimi yaz, `AGT-000` onu commit edib push edəcək.
 4. **Kontrakta sadiq qal.** `si-home/contracts/backend-frontend.yaml` (OpenAPI) və `si-home/contracts/il-2-device.json` (cihaz müqaviləsi) müqəddəsdir — dəyişmək üçün CTO təsdiqi lazımdır.
-5. **Testləri poz-ma.** `pytest` ilə 27 test var (23 keçir, 4 S3 mənfi test ssenarisi bloklayıcıdır) — hər yeni kod keçən testləri pozmamalı və uğursuz testləri bağlamalıdır.
+5. **Testləri poz-ma.** `pytest` ilə 27 test var (27/27 PASSED — S3 mənfi test ssenariləri daxil olmaqla 100% keçir) — hər yeni kod keçən testləri pozmamalıdır.
