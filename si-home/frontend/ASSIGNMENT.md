@@ -17,23 +17,17 @@
 | **Latency Badge** | `src/shared/components/LatencyBadge.tsx` | ✅ Hazır | <100ms gecikmə indikatoru |
 | **Fail-Safe Banner** | `src/shared/components/FailSafeBanner.tsx` | ✅ Hazır (Real) | Dinamik Fail-Safe xəbərdarlığı və bərpa düyməsi |
 | **App Shell** | `src/App.tsx`, `src/main.tsx` | ✅ Hazır | Tab naviqasiyası, polling, fail-safe inteqrasiyası |
+| **FE-5** (Gecikmə Widget) | `src/features/dashboard/DashboardPage.tsx` | ✅ Hazır (`TSK-034`) | Real-vaxt hop gecikmələri və dinamik status |
+| **FE-6** (Yaddaş Formu) | `src/features/context/ContextMemoryPage.tsx` | ✅ Hazır (`TSK-034`) | Yaddaş əlavəetmə formu və `apiFetch` inteqrasiyası |
+| **FE-7** (Tailwind Layout) | `tailwind.config.ts`, `src/styles.css` | ✅ Hazır (`TSK-034`) | Responsive layout və Tailwind CSS əsas stilləri |
+| **API Client** | `src/shared/api/client.ts` | ✅ Hazır (`TSK-034`) | Default-Deny üçün `X-VLAN-ID: 20` avtomatik başlıq |
 
 ---
 
-## Sıradakı Tapşırıqlar (oxu, bunu işlə)
+## Sıradakı Tapşırıqlar (S2/S3 İnteqrasiyası)
 
-### FE-5: Real-vaxt Gecikmə Dashboard Widget
-**Tələb:** Dashboard-da hər hop üçün gecikmə göstərən mini grafik əlavə et.
-- `/api/dashboard/status` cavabından `latencyMs` istifadə et.
-- Büdcə (<100ms) aşıldıqda rəng dəyişməli (yaşıl → sarı → qırmızı).
+- **S2/S3 İnteqrasiya:** Backend REST/RPC real qovşağı və WebSocket axını ilə sinxronizasiya.
 
-### FE-6: Yaddaş Əlavəetmə Formu
-**Tələb:** ContextMemoryPage-ə yeni qeyd əlavə etmək üçün forma əlavə et.
-- `POST /api/context/memories` endpointinə sorğu göndər (OpenAPI kontraktında bax).
-- Backend-də `ContextLeakageFilter` avtomatik təmizləyir — UI-da əlavə filtr lazım deyil.
-
-### FE-7: Responsive Layout & Tailwind Əsas Stilləri
-**Tələb:** `tailwind.config.ts` və `postcss.config.js` yaradılması, əsas stil mühitinin hazırlanması.
 
 ---
 

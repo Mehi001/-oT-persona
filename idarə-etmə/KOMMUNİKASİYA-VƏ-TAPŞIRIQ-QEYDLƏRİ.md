@@ -37,6 +37,8 @@
 | `TSK-031` | FE-1, FE-3, FE-4 React/TypeScript kodları (`si-home/frontend/`) | Frontend Lead (`TM-FE-001`) | P0 / 2026-11-27 | Kodlar yazıldı (5 fayl) | [TSK-031](file:///run/media/mehemmed/0C18D7CA18D7B146/linux/Ders/it-layihələri/idarə-etmə/idarə%20heyəti/Frontend%20Komanda%20Rəhbəri/cavablar/TSK-031-fe-ilk-kod-skeleti.md) |
 | `TSK-032` | S2 Texniki və Arxitektura Qəbulu Rəyi (DOC-001, IL-2, ADR-001..005) | CTO Əlyağa (`BRD-002`) | P0 / 2026-11-27 | Şərtlə Təsdiq (Aşkar edilən 3 düzəliş + BE-6 tapşırığı) | [TSK-032](file:///run/media/mehemmed/0C18D7CA18D7B146/linux/Ders/it-layihələri/idarə-etmə/idarə%20heyəti/CTO/cavablar/TSK-032-cto-s2-sinxronizasiya-qebulu.md) |
 | `TSK-033` | S2 Şərtli Təsdiqin İcrası və Guardrails (Xəta kodları, Default-Deny, Audit, BE-6) | Backend Lead Rəşad (`TM-BE-001`) | P0 / 2026-11-28 | Tamamlandı (Rəsmi Hesabat alındı) | [TSK-033](file:///run/media/mehemmed/0C18D7CA18D7B146/linux/Ders/it-layihələri/idarə-etmə/idarə%20heyəti/Backend%20Komanda%20Rəhbəri/cavablar/TSK-033-be-s2-duzelisler-ve-guardrails.md) |
+| `TSK-034` | S2 Frontend İcrası (FE-5 Gecikmə Widget, FE-6 Yaddaş Formu, FE-7 Tailwind Layout) | Frontend Lead Murad (`TM-FE-001`) | P0 / 2026-11-28 | Tamamlandı (8 fayl yerləşdirildi) | [TSK-034](file:///run/media/mehemmed/0C18D7CA18D7B146/linux/Ders/it-layihələri/idarə-etmə/idarə%20heyəti/Frontend%20Komanda%20Rəhbəri/cavablar/TSK-034-fe-s2-icra-hesabati.md) |
+
 
 ---
 
@@ -63,4 +65,6 @@
 | `MSG-2026-11-27-015` | 2026-11-27 20:45 | `AGT-000` | `BRD-002` (CTO Əlyağa) | `TSK-032` | Chromium CDP / DeepSeek (DeepThink+Search) | Çatdırıldı və cavab alındı | `CTO/cavablar/TSK-032-cto-s2-sinxronizasiya-qebulu.md` |
 | `MSG-2026-11-28-001` | 2026-11-28 16:10 | `AGT-000` | `TM-BE-001` (Rəşad) | `TSK-033` | Chromium CDP / DeepSeek (DeepThink+Search) | Çatdırıldı və rəsmi hesabat alındı | `Backend .../TSK-033-be-s2-duzelisler-ve-guardrails.md` |
 | `MSG-2026-11-28-002` | 2026-11-28 16:32 | `AGT-000` | `BRD-001` (Səadət xanım) | `TSK-027` | Chromium CDP / Gemini (Hidrojen) | Çatdırıldı və rəsmi S2 hesabatı alındı | `Resursların .../TSK-027-saadet-s2-budce-ve-reyestr-yenilenmesi.md` |
+| `MSG-2026-11-28-003` | 2026-11-28 16:52 | `AGT-000` | `TM-FE-001` (Murad) | `TSK-034` | Chromium CDP / ChatGPT (Murad xüsusi söhbət) | Çatdırıldı və tam frontend kodları alındı | `Frontend .../TSK-034-fe-s2-icra-hesabati.md` |
+
 

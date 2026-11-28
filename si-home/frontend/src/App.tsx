@@ -1,134 +1,214 @@
-import { useState, useEffect } from "react";
+
+import { useEffect, useState } from "react";
+
 import DashboardPage from "./features/dashboard/DashboardPage";
 import ContextMemoryPage from "./features/context/ContextMemoryPage";
-import ApprovalFlow, { ApprovalRequest } from "./features/approval/ApprovalFlow";
+import ApprovalFlow, {
+  type ApprovalRequest,
+} from "./features/approval/ApprovalFlow";
+
 import LatencyBadge from "./shared/components/LatencyBadge";
 import FailSafeBanner from "./shared/components/FailSafeBanner";
+import { apiFetch } from "./shared/api/client";
+
+type ActiveTab = "dashboard" | "context" | "approvals";
+
+interface StatusResponse {
+  latencyMs: number | null;
+  system: string;
+  failSafeReason?: string;
+}
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<"dashboard" | "context" | "approvals">("dashboard");
+  const [activeTab, setActiveTab] = useState<ActiveTab>("dashboard");
   const [approvals, setApprovals] = useState<ApprovalRequest[]>([]);
-  const [latency, setLatency] = useState<number | null>(42.5);
-  const [failSafeActive, setFailSafeActive] = useState<boolean>(false);
-  const [failSafeReason, setFailSafeReason] = useState<string>("");
+  const [latency, setLatency] = useState<number | null>(null);
+  const [failSafeActive, setFailSafeActive] = useState(false);
+  const [failSafeReason, setFailSafeReason] = useState("");
+  const [approvalError, setApprovalError] = useState<string | null>(null);
 
   useEffect(() => {
-    // 1. Gözləyən təsdiqlər
-    fetch("/api/approvals")
-      .then((res) => (res.ok ? res.json() : []))
-      .then((data) => setApprovals(data))
-      .catch(() => setApprovals([]));
+    let mounted = true;
 
-    // 2. Status və Fail-Safe yoxlanışı
-    const checkStatus = () => {
-      fetch("/api/dashboard/status")
-        .then((res) => (res.ok ? res.json() : null))
-        .then((data) => {
-          if (data) {
-            setLatency(data.latencyMs ?? 42.5);
-            if (data.system === "safe_mode") {
-              setFailSafeActive(true);
-              setFailSafeReason(data.failSafeReason || "Watchdog / Təhlükəsizlik tətiyi");
-            } else {
-              setFailSafeActive(false);
-              setFailSafeReason("");
-            }
-          }
-        })
-        .catch(() => {});
+    const loadApprovals = async () => {
+      try {
+        const data = await apiFetch<ApprovalRequest[]>("/api/approvals");
+
+        if (mounted) {
+          setApprovals(data);
+        }
+      } catch {
+        if (mounted) {
+          setApprovalError("Təsdiqlər yüklənə bilmədi.");
+        }
+      }
     };
 
-    checkStatus();
-    const interval = setInterval(checkStatus, 3000);
-    return () => clearInterval(interval);
+    const checkStatus = async () => {
+      try {
+        const data = await apiFetch<StatusResponse>(
+          "/api/dashboard/status",
+        );
+
+        if (!mounted) return;
+
+        setLatency(data.latencyMs);
+
+        if (data.system === "safe_mode") {
+          setFailSafeActive(true);
+          setFailSafeReason(
+            data.failSafeReason || "Watchdog / Təhlükəsizlik tətiyi",
+          );
+        } else {
+          setFailSafeActive(false);
+          setFailSafeReason("");
+        }
+      } catch {
+        // Əvvəlki status saxlanılır; uğursuz sorğu normal status sayılmır.
+      }
+    };
+
+    void loadApprovals();
+    void checkStatus();
+
+    const interval = window.setInterval(() => {
+      void checkStatus();
+    }, 3000);
+
+    return () => {
+      mounted = false;
+      window.clearInterval(interval);
+    };
   }, []);
 
-  const handleDecision = async (id: string, decision: "approved" | "rejected") => {
-    const res = await fetch(`/api/approvals/${id}/decision`, {
+  const handleDecision = async (
+    id: string,
+    decision: "approved" | "rejected",
+  ): Promise<void> => {
+    await apiFetch<{
+      id: string;
+      status: string;
+      recordedAt: string;
+    }>(`/api/approvals/${encodeURIComponent(id)}/decision`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ decision }),
     });
-    if (res.ok) {
-      setApprovals((prev) => prev.filter((a) => a.id !== id));
-    }
+
+    setApprovals((previous) =>
+      previous.filter((approval) => approval.id !== id),
+    );
   };
 
-  const handleRecoverFailSafe = async () => {
-    const res = await fetch("/api/failsafe/recover", { method: "POST" });
-    if (res.ok) {
-      setFailSafeActive(false);
-      setFailSafeReason("");
-    }
+  const handleRecoverFailSafe = async (): Promise<void> => {
+    await apiFetch<{ status: string }>("/api/failsafe/recover", {
+      method: "POST",
+    });
+
+    setFailSafeActive(false);
+    setFailSafeReason("");
   };
+
+  const tabs: { id: ActiveTab; label: string }[] = [
+    { id: "dashboard", label: "Dashboard" },
+    { id: "context", label: "Yaddaş" },
+    { id: "approvals", label: "Təsdiqlər" },
+  ];
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="flex min-h-screen flex-col">
       <FailSafeBanner
         active={failSafeActive}
         reason={failSafeReason}
         onRecover={handleRecoverFailSafe}
       />
 
-      <header className="border-b bg-white px-6 py-4 flex items-center justify-between shadow-sm">
-        <div className="flex items-center space-x-4">
-          <span className="text-xl font-bold tracking-tight text-blue-600">SI-HOME</span>
-          <span className="text-xs px-2 py-0.5 rounded bg-blue-100 text-blue-800 font-medium">Dalğa 2 Prototip</span>
-        </div>
+      <header className="border-b border-slate-200 bg-white shadow-sm">
+        <div className="mx-auto flex w-full max-w-dashboard flex-col gap-4 px-4 py-4 sm:px-6 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex items-center justify-between gap-3">
+            <span className="text-xl font-bold tracking-tight text-blue-600">
+              SI-HOME
+            </span>
 
-        <nav className="flex space-x-2">
-          <button
-            onClick={() => setActiveTab("dashboard")}
-            className={`px-3 py-1.5 text-sm font-medium rounded-md ${
-              activeTab === "dashboard" ? "bg-gray-900 text-white" : "text-gray-600 hover:bg-gray-100"
-            }`}
-          >
-            Dashboard (FE-1)
-          </button>
-          <button
-            onClick={() => setActiveTab("context")}
-            className={`px-3 py-1.5 text-sm font-medium rounded-md ${
-              activeTab === "context" ? "bg-gray-900 text-white" : "text-gray-600 hover:bg-gray-100"
-            }`}
-          >
-            Yaddaş (FE-3)
-          </button>
-          <button
-            onClick={() => setActiveTab("approvals")}
-            className={`px-3 py-1.5 text-sm font-medium rounded-md flex items-center gap-1.5 ${
-              activeTab === "approvals" ? "bg-gray-900 text-white" : "text-gray-600 hover:bg-gray-100"
-            }`}
-          >
-            Təsdiqlər (Sinif C)
-            {approvals.length > 0 && (
-              <span className="bg-red-500 text-white text-xs px-1.5 py-0.2 rounded-full">
-                {approvals.length}
-              </span>
-            )}
-          </button>
-        </nav>
+            <span className="status-chip">
+              Dalğa 2
+            </span>
+          </div>
 
-        <div>
-          <LatencyBadge latencyMs={latency} thresholdMs={100} />
+          <nav
+            aria-label="Əsas naviqasiya"
+            className="flex flex-wrap gap-2"
+          >
+            {tabs.map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setActiveTab(tab.id)}
+                aria-current={activeTab === tab.id ? "page" : undefined}
+                className={`rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+                  activeTab === tab.id
+                    ? "bg-slate-900 text-white"
+                    : "text-slate-600 hover:bg-slate-100"
+                }`}
+              >
+                {tab.label}
+
+                {tab.id === "approvals" && approvals.length > 0 && (
+                  <span className="ml-2 rounded-full bg-red-500 px-2 py-0.5 text-xs text-white">
+                    {approvals.length}
+                  </span>
+                )}
+              </button>
+            ))}
+          </nav>
+
+          <div className="flex items-center">
+            <LatencyBadge
+              latencyMs={latency}
+              thresholdMs={100}
+            />
+          </div>
         </div>
       </header>
 
-      <main className="flex-1 max-w-6xl w-full mx-auto p-6">
+      <main className="w-full flex-1">
         {activeTab === "dashboard" && <DashboardPage />}
+
         {activeTab === "context" && <ContextMemoryPage />}
+
         {activeTab === "approvals" && (
-          <div className="space-y-4">
-            <h2 className="text-xl font-bold">Gözləyən Sinif C Təsdiqləri</h2>
-            {approvals.length === 0 ? (
-              <p className="text-muted-foreground text-sm">Gözləyən təsdiq sorğusu yoxdur.</p>
-            ) : (
-              approvals.map((req) => (
-                <ApprovalFlow key={req.id} request={req} onDecision={handleDecision} />
-              ))
+          <section className="page-container space-y-4">
+            <h1 className="text-2xl font-bold">
+              Gözləyən Sinif C təsdiqləri
+            </h1>
+
+            {approvalError && (
+              <p role="alert" className="text-sm text-red-600">
+                {approvalError}
+              </p>
             )}
-          </div>
+
+            {approvals.length === 0 ? (
+              <p className="text-secondary">
+                Gözləyən təsdiq sorğusu yoxdur.
+              </p>
+            ) : (
+              <div className="grid gap-4">
+                {approvals.map((request) => (
+                  <ApprovalFlow
+                    key={request.id}
+                    request={request}
+                    onDecision={handleDecision}
+                  />
+                ))}
+              </div>
+            )}
+          </section>
         )}
       </main>
+
+      <footer className="mt-auto border-t border-slate-200 bg-white px-4 py-4 text-center text-xs text-slate-500">
+        SI-HOME · S2 · Frontend Interface
+      </footer>
     </div>
   );
 }
