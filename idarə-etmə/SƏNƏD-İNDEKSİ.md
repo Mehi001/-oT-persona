@@ -18,21 +18,16 @@
 - **Cari Vəziyyət & Qərarlar:** [LAYİHƏNİN-CARİ-VƏZİYYƏTİ.md](file:///run/media/mehemmed/0C18D7CA18D7B146/linux/Ders/it-layihələri/idarə-etmə/LAYİHƏNİN-CARİ-VƏZİYYƏTİ.md)
 - **Tapşırıq & Mesaj Jurnalı:** [KOMMUNİKASİYA-VƏ-TAPŞIRIQ-QEYDLƏRİ.md](file:///run/media/mehemmed/0C18D7CA18D7B146/linux/Ders/it-layihələri/idarə-etmə/KOMMUNİKASİYA-VƏ-TAPŞIRIQ-QEYDLƏRİ.md)
 - **Aktiv İştirakçı Reyestri:** [İŞTİRAKÇI-REYESTRİ.md](file:///run/media/mehemmed/0C18D7CA18D7B146/linux/Ders/it-layihələri/idarə-etmə/İŞTİRAKÇI-REYESTRİ.md)
+- **Sessiya Sonu Hesabatı (28.11):** [SESSIYA-SONU-HESABATI-2026-11-28.md](file:///run/media/mehemmed/0C18D7CA18D7B146/linux/Ders/it-layihələri/idarə-etmə/arxiv/sessiyalar/SESSIYA-SONU-HESABATI-2026-11-28.md)
 - **İdarəetmə Qaydaları & Struktur:** [İDARƏETMƏ QAYDALARI.md](file:///run/media/mehemmed/0C18D7CA18D7B146/linux/Ders/it-layihələri/idarə-etmə/İDARƏETMƏ%20QAYDALARI.md) · [TƏŞKİLATİ STRUKTUR.md](file:///run/media/mehemmed/0C18D7CA18D7B146/linux/Ders/it-layihələri/idarə-etmə/TƏŞKİLATİ%20STRUKTUR.md)
 
 ---
 
-## 3. Rol Qovluqları (`idarə-etmə/idarə heyəti/`)
-- `CTO/cavablar/` — Texniki mövqe (`TSK-005`), ADR-001..005 (`TSK-011`)
-- `PM/cavablar/` — Master Plan (`TSK-009`), P-12/P-13 (`TSK-017`), Dalğa 2 dondurma (`TSK-022`)
-- `Resursların İdarəsi Rəhbəri/cavablar/` — Reyestr (`TSK-010`), Büdcə Profili (`TSK-021`)
-- `Təhlükəsizlik Rəhbəri/cavablar/` — Fail-Safe v1 (`TSK-012`), ADR-002/003 Audit (`TSK-018`)
-- `AI Research Komanda Rəhbəri/cavablar/` — A/B/C modeli, Yaddaş (`TSK-014`)
-- `Documentation Komanda Rəhbəri/cavablar/` — D1 Skelet v0.1 (`TSK-013`), v0.2 (`TSK-019`)
-- `Hardware & Networking Komanda Rəhbəri/cavablar/` — DAL v0.1 (`TSK-015`), IL-2 & Latency (`TSK-020`)
-- `Kommersiya Hazırlığı və Bazar Araşdırması Rəhbəri/cavablar/` — Bazar & Rəqiblər (`TSK-016`)
-- `Backend Komanda Rəhbəri/cavablar/` — İlk Python/FastAPI kodları (`TSK-030`)
-- `Frontend Komanda Rəhbəri/cavablar/` — İlk React/TS kodları (`TSK-031`)
+## 3. Rol və İşçi Qovluqları
+- **İdarə Heyəti (`idarə-etmə/idarə heyəti/`):** `CTO/`, `PM/`, `Resursların İdarəsi Rəhbəri/`, `Təhlükəsizlik Rəhbəri/`, `Test və Keyfiyyət Rəhbəri/`
+- **İşçi Heyəti (`idarə-etmə/işçi heyəti/`):**
+  - `DEV-BE-002-Teymur/` — Backend Core (`methods.py` fail-closed dispatch)
+  - `DEV-SEC-001-Kamran/` — Guardrail & Policy (`policy_engine.py` sərt tip yoxlaması)
 
 ---
 
