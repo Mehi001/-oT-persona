@@ -39,6 +39,8 @@
 | `TSK-033` | S2 Şərtli Təsdiqin İcrası və Guardrails (Xəta kodları, Default-Deny, Audit, BE-6) | Backend Lead Rəşad (`TM-BE-001`) | P0 / 2026-11-28 | Tamamlandı (Rəsmi Hesabat alındı) | [TSK-033](file:///run/media/mehemmed/0C18D7CA18D7B146/linux/Ders/it-layihələri/idarə-etmə/idarə%20heyəti/Backend%20Komanda%20Rəhbəri/cavablar/TSK-033-be-s2-duzelisler-ve-guardrails.md) |
 | `TSK-034` | S2 Frontend İcrası (FE-5 Gecikmə Widget, FE-6 Yaddaş Formu, FE-7 Tailwind Layout) | Frontend Lead Murad (`TM-FE-001`) | P0 / 2026-11-28 | Tamamlandı (8 fayl yerləşdirildi) | [TSK-034](file:///run/media/mehemmed/0C18D7CA18D7B146/linux/Ders/it-layihələri/idarə-etmə/idarə%20heyəti/Frontend%20Komanda%20Rəhbəri/cavablar/TSK-034-fe-s2-icra-hesabati.md) |
 | `TSK-035` | S2 Şərtlərinin Bağlanması və S3 (İnteqrasiya və QA) Rəsmi Qəbul Rəyi | CTO Əlyağa (`BRD-002`) | P0 / 2026-11-28 | S2 TƏSDİQLƏNDİ (S3 tövsiyə olunur) | [TSK-035](file:///run/media/mehemmed/0C18D7CA18D7B146/linux/Ders/it-layihələri/idarə-etmə/idarə%20heyəti/CTO/cavablar/TSK-035-cto-s2-baglanmasi-ve-s3-reyi.md) |
+| `TSK-036` | S3 Müstəqil Keyfiyyət Auditi və Test Strategiyası (QA-S3-001) | Test və QA Lead Fəridə (`TM-QA-001`) | P0 / 2026-11-28 | Tamamlandı (Şərtli Təsdiq — QA-S3-001) | [QA-S3-001](file:///run/media/mehemmed/0C18D7CA18D7B146/linux/Ders/it-layihələri/idarə-etmə/idarə%20heyəti/Test%20və%20Keyfiyyət%20Rəhbəri/cavablar/QA-S3-001.md) |
+
 
 
 
@@ -69,6 +71,8 @@
 | `MSG-2026-11-28-002` | 2026-11-28 16:32 | `AGT-000` | `BRD-001` (Səadət xanım) | `TSK-027` | Chromium CDP / Gemini (Hidrojen) | Çatdırıldı və rəsmi S2 hesabatı alındı | `Resursların .../TSK-027-saadet-s2-budce-ve-reyestr-yenilenmesi.md` |
 | `MSG-2026-11-28-003` | 2026-11-28 16:52 | `AGT-000` | `TM-FE-001` (Murad) | `TSK-034` | Chromium CDP / ChatGPT (Murad xüsusi söhbət) | Çatdırıldı və tam frontend kodları alındı | `Frontend .../TSK-034-fe-s2-icra-hesabati.md` |
 | `MSG-2026-11-28-004` | 2026-11-28 17:00 | `AGT-000` | `BRD-002` (CTO Əlyağa) | `TSK-035` | Chromium CDP / DeepSeek (CTO xüsusi söhbət) | S2 bağlandı və S3 tövsiyə rəyi alındı | `CTO/cavablar/TSK-035-cto-s2-baglanmasi-ve-s3-reyi.md` |
+| `MSG-2026-11-28-005` | 2026-11-28 17:11 | `AGT-000` | `TM-QA-001` (Fəridə) | `TSK-036` | Chromium CDP / ChatGPT (Fəridə xüsusi QA söhbət) | Çatdırıldı və rəsmi QA audit hesabatı alındı | `Test və Keyfiyyət .../QA-S3-001.md` |
+
 
 
 
