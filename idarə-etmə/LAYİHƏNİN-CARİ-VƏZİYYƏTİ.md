@@ -13,6 +13,7 @@
 | `Q-010` | Hüseyn ADR-002/003-ü "Şərtlə Təsdiq" etdi; PM Faiq P-12/P-13-ü Master Plana əlavə etdi | 2026-11-27 |
 | `Q-011..012` | Avadanlıqlı büdcə (**$499.52** icra / **$406.80/ay** prod) təsdiqləndi; **Dalğa 2** (`TM-BE-001`, `TM-FE-001`) işə salındı; **İdarə Heyəti kod yazmır, yalnız işçi heyəti yazır**; `si-home/` monorepo quruldu | 2026-11-27 |
 | `Q-013` | **S2 Qapısı Rəsmi Bağlandı:** Rəşad BE-6 Guardrails və 19/19 testləri, Murad FE-5..7 və Default-Deny apiFetch-i təhvil verdi; Səadət xanım TSK-027 büdcə/reyestrini tamamladı; CTO Əlyağa TSK-035 ilə S2-ni təsdiqlədi və S3 İnteqrasiya mərhələsini açdı | 2026-11-28 |
+| `Q-014` | **S3 Mənfi Testlər və İdarə Heyəti Qərarı:** Rəşad 8 mənfi test təqdim etdi (`test_negative_s3.py`); 27 testdən 23-ü keçdi, 4 test (naməlum capability, parametrsiz komanda, tip xətası, təsdiqsiz Sinif C) uğursuz oldu; QA Fəridə (QA-S3-001) və CTO Əlyağa (TSK-039) S3-ü rəsmən BLOKLADI (P0); PM Faiq və Təhlükəsizlik Hüseyn (TSK-040) Veto hüququnu qüvvəyə mindirərək Rəşada fail-closed düzəliş göstərişi verdi. | 2026-11-28 |
 
 ---
 
