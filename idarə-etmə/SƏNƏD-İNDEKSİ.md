@@ -19,6 +19,7 @@
 - **Tapşırıq & Mesaj Jurnalı:** [KOMMUNİKASİYA-VƏ-TAPŞIRIQ-QEYDLƏRİ.md](file:///run/media/mehemmed/0C18D7CA18D7B146/linux/Ders/it-layihələri/idarə-etmə/KOMMUNİKASİYA-VƏ-TAPŞIRIQ-QEYDLƏRİ.md)
 - **Aktiv İştirakçı Reyestri:** [İŞTİRAKÇI-REYESTRİ.md](file:///run/media/mehemmed/0C18D7CA18D7B146/linux/Ders/it-layihələri/idarə-etmə/İŞTİRAKÇI-REYESTRİ.md)
 - **Sessiya Sonu Hesabatı (28.11):** [SESSIYA-SONU-HESABATI-2026-11-28.md](file:///run/media/mehemmed/0C18D7CA18D7B146/linux/Ders/it-layihələri/idarə-etmə/arxiv/sessiyalar/SESSIYA-SONU-HESABATI-2026-11-28.md)
+- **Sessiya Sonu Hesabatı (29.11):** [SESSIYA-SONU-HESABATI-2026-11-29.md](file:///run/media/mehemmed/0C18D7CA18D7B146/linux/Ders/it-layihələri/idarə-etmə/arxiv/sessiyalar/SESSIYA-SONU-HESABATI-2026-11-29.md)
 - **İdarəetmə Qaydaları & Struktur:** [İDARƏETMƏ QAYDALARI.md](file:///run/media/mehemmed/0C18D7CA18D7B146/linux/Ders/it-layihələri/idarə-etmə/İDARƏETMƏ%20QAYDALARI.md) · [TƏŞKİLATİ STRUKTUR.md](file:///run/media/mehemmed/0C18D7CA18D7B146/linux/Ders/it-layihələri/idarə-etmə/TƏŞKİLATİ%20STRUKTUR.md)
 
 ---
