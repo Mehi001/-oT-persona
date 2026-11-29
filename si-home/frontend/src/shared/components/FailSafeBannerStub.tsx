@@ -1,11 +1,13 @@
 interface FailSafeBannerStubProps {
   active?: boolean;
+  reason?: string;
 }
 
 export default function FailSafeBannerStub({
-  active = false,
+  active = true,
+  reason,
 }: FailSafeBannerStubProps) {
-  if (!active) return null;
+  if (!active && !reason) return null;
 
   return (
     <aside
@@ -17,12 +19,11 @@ export default function FailSafeBannerStub({
       </h2>
 
       <p className="mt-1 text-sm">
-        Sistem təhlükəsizlik səbəbilə əməliyyatları
-        dayandırıb. İdarəetmə bərpa siqnalı gözləyir.
+        {reason || "Sistem təhlükəsizlik səbəbilə əməliyyatları dayandırıb. İdarəetmə bərpa siqnalı gözləyir."}
       </p>
 
       <p className="mt-2 text-xs">
-        Bu komponent yalnız vizual yer tutucudur.
+        Bu komponent vizual təhlükəsizlik bildirişidir.
       </p>
     </aside>
   );

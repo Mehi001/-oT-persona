@@ -50,6 +50,7 @@
 | `QA-S3-002` | S3 Təkrar Keyfiyyət və Təhlükəsizlik Auditi | Test və QA Lead Fəridə (`TM-QA-001`) | P0 / 2026-11-28 | Tamamlandı (Saxta token şərti qoyuldu) | [QA-S3-002](file:///run/media/mehemmed/0C18D7CA18D7B146/linux/Ders/it-layihələri/idarə-etmə/idarə%20heyəti/Test%20və%20Keyfiyyət%20Rəhbəri/cavablar/QA-S3-002.md) |
 | `TSK-041` | PM & Təhlükəsizlik: Vetonun Şərti Ləğvi və S3 İnteqrasiya Açılışı | PM Faiq (`BRD-003`) & Hüseyn (`BRD-004`) | P0 / 2026-11-28 | Tamamlandı (VETO ŞƏRTİ LƏĞV EDİLDİ) | [TSK-041](file:///run/media/mehemmed/0C18D7CA18D7B146/linux/Ders/it-layihələri/idarə-etmə/idarə%20heyəti/PM/cavablar/TSK-041-pm-veto-serti-legv-ve-s3-acilis.md) |
 | `TSK-042` | CTO S3 İnteqrasiya Prioriteti və Yol Xəritəsi Qərarı (2 -> 1, 3 paralel) | CTO Əlyağa (`BRD-002`) | P0 / 2026-11-29 | Qərar verildi (Kritik Yol: Kontrakt -> İnteqrasiya) | [TSK-042](file:///run/media/mehemmed/0C18D7CA18D7B146/linux/Ders/it-layihələri/idarə-etmə/idarə%20heyəti/CTO/cavablar/TSK-042-cto-s3-inteqrasiya-prioriteti.md) |
+| `TSK-043` | Frontend Canlı İnteqrasiya və Sxem Uyğunluğu (I1–I5) | Frontend Lead Murad (`TM-FE-001`) | P0 / 2026-11-29 | Tamamlandı (client.ts, ApprovalFlow, Dashboard) | [TSK-043](file:///run/media/mehemmed/0C18D7CA18D7B146/linux/Ders/it-layihələri/idarə-etmə/idarə%20heyəti/Frontend%20Komanda%20Rəhbəri/cavablar/TSK-043-fe-canli-inteqrasiya-hesabati.md) |
 
 
 
@@ -84,6 +85,7 @@
 | `MSG-2026-11-28-005` | 2026-11-28 17:11 | `AGT-000` | `TM-QA-001` (Fəridə) | `TSK-036` | Chromium CDP / ChatGPT (Fəridə xüsusi QA söhbət) | Çatdırıldı və rəsmi QA audit hesabatı alındı | `Test və Keyfiyyət .../QA-S3-001.md` |
 | `MSG-2026-11-29-001` | 2026-11-29 13:35 | `USR-001` -> `AGT-000` | `BRD-002` (CTO Əlyağa) | `TSK-042` | Chromium CDP / DeepSeek (CTO xüsusi söhbət) | Çatdırıldı və rəsmi icra qərarı alındı (2 -> 1, 3 paralel) | `CTO/cavablar/TSK-042-cto-s3-inteqrasiya-prioriteti.md` |
 | `MSG-2026-11-29-002` | 2026-11-29 13:48 | `AGT-000` | `DEV-BE-002` (Teymur) | `TSK-DEV-003` | Chromium CDP / DeepSeek (Teymur xüsusi söhbət) | Kodlar alındı, yerləşdirildi və 40/40 test təsdiqləndi | `işçi heyəti/DEV-BE-002-Teymur/cavablar/TSK-DEV-003-...md` |
+| `MSG-2026-11-29-003` | 2026-11-29 14:06 | `AGT-000` | `TM-FE-001` (Murad) | `TSK-043` | Chromium CDP / Claude (Murad xüsusi söhbət) | Çatdırıldı və I1–I5 inteqrasiya kodları alındı | `Frontend .../TSK-043-fe-canli-inteqrasiya-hesabati.md` |
 
 
 

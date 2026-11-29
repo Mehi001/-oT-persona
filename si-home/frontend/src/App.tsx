@@ -3,9 +3,7 @@ import { useEffect, useState } from "react";
 
 import DashboardPage from "./features/dashboard/DashboardPage";
 import ContextMemoryPage from "./features/context/ContextMemoryPage";
-import ApprovalFlow, {
-  type ApprovalRequest,
-} from "./features/approval/ApprovalFlow";
+import ApprovalFlow from "./features/approval/ApprovalFlow";
 
 import LatencyBadge from "./shared/components/LatencyBadge";
 import FailSafeBanner from "./shared/components/FailSafeBanner";
@@ -177,31 +175,7 @@ export default function App() {
 
         {activeTab === "approvals" && (
           <section className="page-container space-y-4">
-            <h1 className="text-2xl font-bold">
-              Gözləyən Sinif C təsdiqləri
-            </h1>
-
-            {approvalError && (
-              <p role="alert" className="text-sm text-red-600">
-                {approvalError}
-              </p>
-            )}
-
-            {approvals.length === 0 ? (
-              <p className="text-secondary">
-                Gözləyən təsdiq sorğusu yoxdur.
-              </p>
-            ) : (
-              <div className="grid gap-4">
-                {approvals.map((request) => (
-                  <ApprovalFlow
-                    key={request.id}
-                    request={request}
-                    onDecision={handleDecision}
-                  />
-                ))}
-              </div>
-            )}
+            <ApprovalFlow />
           </section>
         )}
       </main>
